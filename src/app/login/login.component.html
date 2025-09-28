@@ -1,0 +1,57 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 1rem;">
+    <div class="card-body">
+      <h3 class="text-center mb-4">Login</h3>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="Enter email"
+          />
+         
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            formControlName="password"
+           
+            placeholder="Enter password"
+          />
+        
+        </div>
+
+        <!-- Remember Me -->
+        <div class="mb-3 form-check">
+          <input type="checkbox" id="remember" class="form-check-input" formControlName="remember" />
+          <label class="form-check-label" for="remember">Remember me</label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <!-- Message -->
+      <div class="text-center mt-3" *ngIf="loginMessage">
+        <p [class.text-success]="loginMessage.includes('✅')" [class.text-danger]="loginMessage.includes('❌')">
+          {{ loginMessage }}
+        </p>
+      </div>
+
+      <!-- Extra Links -->
+      <div class="text-center mt-2">
+        <a href="#" class="text-decoration-none">Forgot password?</a>
+      </div>
+    </div>
+  </div>
+</div>

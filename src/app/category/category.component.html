@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+  <h3>Create Category</h3>
+  <form #categoryForm="ngForm" (ngSubmit)="onSubmit(categoryForm)">
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Category Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="categoryname"
+        required
+        #name="ngModel"
+        class="form-control"
+        [ngClass]="{'is-invalid': name.invalid && name.touched}"
+      />
+      <div *ngIf="name.invalid && name.touched" class="invalid-feedback">
+        Category Name is required
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="status" class="form-label">Status</label>
+      <select
+        id="status"
+        name="status"
+        [(ngModel)]="categorystatus"
+        class="form-select"
+      >
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid">
+      Create Category
+    </button>
+
+  </form>
+</div>
+

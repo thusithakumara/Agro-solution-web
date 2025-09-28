@@ -1,0 +1,110 @@
+<app-navbar></app-navbar>
+<br/>
+
+<div class="row">
+    <div class="col-sm-6"></div>
+    <div class="col-sm-6" style="text-align: right;padding-right: 50px;">
+        <button style="border-radius: 0;width: 100px;" class="btn btn-primary" (click)="open(content)"> Add </button>
+    </div>
+</div>
+
+<div class="row" style="padding: 20px;">
+<div class="col-sm-12" >
+<table class="table table-striped table-bordered">
+  <thead class="table-primary">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Address</th>
+      <th scope="col">Description</th>
+      <th> Action </th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr *ngFor="let item of allRecordsArray; let i = index">
+      <th scope="row">{{item.supplier_id}}</th>
+      <td>{{item.name}} </td>
+      <td>{{item.phone}}</td>
+      <td>{{item.address}}</td>
+      <td>{{item.description}}</td>
+      <td> 
+        <button style="border-radius: 0;" (click)="openUpdateForm(content , item)" class="btn btn-success"> Update </button>
+      </td>
+    </tr>
+    
+  </tbody>
+</table>
+</div>
+</div>
+
+
+
+<ng-template #content let-modal>
+     <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)" >
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title" *ngIf="isCreateForm == true"> Create Stock </h4>
+		<h4 class="modal-title" id="modal-basic-title" *ngIf="isCreateForm == false"> Update Stock </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+   
+	<div class="modal-body">
+		
+			<div class="mb-3">
+				
+				<div class="input-group">
+					
+                        <div class="col-md-12">
+                        <label class="form-label"> Name <span class="text-danger">*</span> </label>
+                        <input type="text" name="name" [(ngModel)]="DtoModel.name" class="form-control" required>
+                        </div>
+
+
+
+                        <div class="col-md-12">
+                        <label class="form-label"> Invoice <span class="text-danger">*</span> </label>
+                        <input type="text" name="name" [(ngModel)]="DtoModel.Invoice" class="form-control" required>
+                        </div>
+
+
+                        <div class="col-md-12">
+                        <label class="form-label"> Supplier <span class="text-danger">*</span> </label>
+                        <select name="supplier" [(ngModel)]="DtoModel.Status" class="form-control">
+                            <option *ngFor="let item of supplierArray" [value]="item.supplier_id">
+                            {{ item.name }}
+                            </option>
+                        </select>
+                        </div>
+                                                
+                        <div class="col-md-12">
+                        <label class="form-label"> Total </label>
+                        <input type="text" name="address" [(ngModel)]="DtoModel.Total" class="form-control" >
+                        </div>
+
+
+                         <div class="col-md-12">
+                        <label class="form-label"> Status </label>
+                        <select name="address" [(ngModel)]="DtoModel.Status" class="form-control" >
+                            <option value="ACTIVE">  Active </option>
+                            <option value="INACTIVE">  Inactive </option>
+                            <option value="PAID">  Paid </option>
+                            <option value="UNPAID">  Unpaid </option>
+                            <option value="PENDING">  Pending </option>
+                        </select>
+                        </div>
+
+                        <div class="col-md-12">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" maxlength="1000" [(ngModel)]="DtoModel.description" name="description"></textarea>
+                        </div>
+				</div>
+			</div>
+		
+	</div>
+
+	<div class="modal-footer">
+		<button type="submit" class="btn btn-outline-success" >Save</button>
+	</div>
+</form>
+</ng-template>

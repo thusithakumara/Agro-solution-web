@@ -1,9 +1,27 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AppComponent } from './app.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { LoginComponent } from './login/login.component';
+import { CategoryComponent } from './category/category.component';
+import { ProductComponent } from './product/product.component';
+import { SupplierComponent } from './supplier/supplier.component';
+import { StockComponent } from './stock/stock.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  //{ path: '', redirectTo: 'login', pathMatch: 'full' }, // default route
+  { path: 'login', component: LoginComponent },
+  { path: '', component: LoginComponent },
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'category', component: CategoryComponent },
+  { path: 'product', component: ProductComponent },
+  { path: 'supplier', component: SupplierComponent },
+  { path: 'stock', component: StockComponent },
+  { path: '**', redirectTo: '' } 
+];
 
 @NgModule({
+  
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
