@@ -14,19 +14,22 @@ import Swal from 'sweetalert2'
 })
 export class StockComponent implements OnInit {
 
-    supplierArray:any =[];
-    allRecordsArray:any =[];
+    MasterRecordArray:any =[];
+    allSupplierRecordsArray:any =[];
+    from = 0;
+    limit = 10; 
     private modalService = inject(NgbModal);
     isCreateForm :boolean = false;
     
       DtoModel: any = {
-      purches_id:0,
-      date_ : '',
-      total : '',
-    	status_ : '',
-      supplier_supplier_id: '',
+      PurchesId:1,
+      Date : '',
+      Total : '',
+    	Status : '',
+      SupplierSupplierId: '',
       description: '',
-    	name :''
+      Invoice:'',
+    	Name :''
   };
 
     
@@ -36,16 +39,21 @@ export class StockComponent implements OnInit {
 
 
     ngOnInit(): void {
-    this.getAllSupplier();
+    this.getAllStock();
+    this.getAllSupplerRecords();
     }
 
      openUpdateForm(content: TemplateRef<any>, item:any) {
-      // this.isCreateForm = false;
-      // this.model.supplier_id = item.supplier_id;
-      // this.model.name = item.name;
-      // this.model.phone = item.phone;
-      // this.model.address = item.address;
-      // this.model.description = item.description;
+      console.log(item)
+      this.isCreateForm = false;
+       this.DtoModel.PurchesId = item.purchesId,
+       this.DtoModel.Date = item.date,
+       this.DtoModel.Total  = item.total,
+    	 this.DtoModel.Status  = item.status,
+       this.DtoModel.SupplierSupplierId = item.supplierSupplierId,
+       this.DtoModel.description = item.description
+        this.DtoModel.Name = item.name;
+       this.DtoModel.Invoice = item.invoice;
       this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
         
       );
@@ -53,12 +61,14 @@ export class StockComponent implements OnInit {
 
      open(content: TemplateRef<any>) {
        this.isCreateForm = true;
-       this.DtoModel.purches_id = 0,
-       this.DtoModel.date_ = '',
-       this.DtoModel.total  = '',
-    	 this.DtoModel.status_  = '',
-       this.DtoModel.supplier_supplier_id = '',
+       this.DtoModel.PurchesId = 0,
+       this.DtoModel.Date = Date(),
+       this.DtoModel.Total  = '',
+    	 this.DtoModel.Status  = '',
+       this.DtoModel.SupplierSupplierId = '',
        this.DtoModel.description = ''
+       this.DtoModel.Name = "";
+       this.DtoModel.Invoice = "";
        this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
       );
     }
@@ -67,12 +77,13 @@ export class StockComponent implements OnInit {
 
 
      onSubmit(form: any) {
+     
     if (form.valid) {
       
       if(this.isCreateForm === true){
-       // this.CreateRecord();
+        this.CreateRecord();
       } else {
-      //  this.updateRecord();
+        this.UpdateRecord();
       }
     } else{
       this.alertService.ShowErrorMessage("Please provide required values");
@@ -80,20 +91,100 @@ export class StockComponent implements OnInit {
   }
 
 
+    CreateRecord(){
+   
+     if(this.DtoModel.Total == "" ){
+      this.DtoModel.Total = null;
+     }
+     this.alertService.showWaitMessage("Please wait...");
+    this.apiService.createRecord("stock/create", this.DtoModel).subscribe({
+      next: (response) => {
+        this.getAllStock();
+        this.alertService.closeWaitMessage();
+        
+       this.DtoModel.purches_id = 0,
+       this.DtoModel.date_ = Date(),
+       this.DtoModel.Total  = '',
+    	 this.DtoModel.Status  = '',
+       this.DtoModel.SupplierSupplierId = '',
+       this.DtoModel.description = ''
+       this.DtoModel.Name = "";
+       this.DtoModel.Invoice = "";
+        this.alertService.ShowSuccessMessage("Record Created Successfully");
+      },
+      error: (err) => {
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error creating supplier:', err);
+      }
+    });
+  }
 
-    getAllSupplier(){
+
+  
+    UpdateRecord(){
+   
+     if(this.DtoModel.Total == "" ){
+      this.DtoModel.Total = null;
+     }
+     this.alertService.showWaitMessage("Please wait...");
+    this.apiService.createRecord("stock/update", this.DtoModel).subscribe({
+      next: (response) => {
+        this.getAllStock();
+        this.alertService.closeWaitMessage();
+        this.alertService.ShowSuccessMessage("Record Updated Successfully");
+      },
+      error: (err) => {
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error creating supplier:', err);
+      }
+    });
+  }
+
+
+
+
+
+   getAllSupplerRecords(){
       this.alertService.showWaitMessage("Loading...");
       this.apiService.getRecord("supplier/all").subscribe({
       next: (response) => {
-       this.supplierArray = response;
+       this.allSupplierRecordsArray = response;
         this.alertService.closeWaitMessage();
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
          this.alertService.ShowErrorMessage("Please try again");
-        console.error('Error creating supplier:', err);
+        console.error('Error loading supplier:', err);
       }
     });
+  }
+
+
+    getAllStock(){
+      this.alertService.showWaitMessage("Loading...");
+      this.apiService.getRecord("stock/all/" +  this.from +"/"+ this.limit).subscribe({
+      next: (response) => {
+       this.MasterRecordArray = response;
+       console.log(response);
+        this.alertService.closeWaitMessage();
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.log('Error creating supplier:', err);
+      }
+    });
+  }
+
+
+  OpenPage(prefix:number){
+    if(prefix == 1){
+      this.from = this.from + this.limit;
+      this.getAllStock();
+    } else{
+       this.from = this.from - this.limit;
+      this.getAllStock();
+    }
   }
 
 }

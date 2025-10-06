@@ -2,7 +2,9 @@
 <br/>
 
 <div class="row">
-    <div class="col-sm-6"></div>
+    <div class="col-sm-6" style="text-align: left;padding-left: 50px;"> 
+      <h1>Puerches / Stock </h1>
+    </div>
     <div class="col-sm-6" style="text-align: right;padding-right: 50px;">
         <button style="border-radius: 0;width: 100px;" class="btn btn-primary" (click)="open(content)"> Add </button>
     </div>
@@ -15,19 +17,23 @@
     <tr>
       <th scope="col">#</th>
       <th scope="col">Name</th>
-      <th scope="col">Phone</th>
-      <th scope="col">Address</th>
+      <th scope="col">Invoice</th>
+      <th scope="col">Date</th>
+      <th scope="col">Total</th>
+      <th scope="col">Supplier</th>
       <th scope="col">Description</th>
       <th> Action </th>
     </tr>
   </thead>
   <tbody>
     
-    <tr *ngFor="let item of allRecordsArray; let i = index">
-      <th scope="row">{{item.supplier_id}}</th>
+    <tr *ngFor="let item of MasterRecordArray; let i = index">
+      <th scope="row">{{item.purchesId}}</th>
       <td>{{item.name}} </td>
-      <td>{{item.phone}}</td>
-      <td>{{item.address}}</td>
+      <td>{{item.invoice}}</td>
+      <td>{{item.date | date:"yyyy / mm / dd"}}</td>
+      <td>{{item.total | currency:'Rs: '}}</td>
+      <td>{{item.supplierSupplierName}}</td>
       <td>{{item.description}}</td>
       <td> 
         <button style="border-radius: 0;" (click)="openUpdateForm(content , item)" class="btn btn-success"> Update </button>
@@ -36,6 +42,12 @@
     
   </tbody>
 </table>
+
+<div>
+  <button *ngIf="from  > 0" class="btn btn-info" (click)="OpenPage(0)"> Back </button> &nbsp;
+  <button *ngIf="MasterRecordArray.length  == limit" class="btn btn-info" (click)="OpenPage(1)"> Next </button>
+</div>
+
 </div>
 </div>
 
@@ -57,21 +69,21 @@
 					
                         <div class="col-md-12">
                         <label class="form-label"> Name <span class="text-danger">*</span> </label>
-                        <input type="text" name="name" [(ngModel)]="DtoModel.name" class="form-control" required>
+                        <input type="text" name="name" [(ngModel)]="DtoModel.Name" class="form-control" required>
                         </div>
 
 
 
                         <div class="col-md-12">
                         <label class="form-label"> Invoice <span class="text-danger">*</span> </label>
-                        <input type="text" name="name" [(ngModel)]="DtoModel.Invoice" class="form-control" required>
+                        <input type="text" name="invoice" [(ngModel)]="DtoModel.Invoice" class="form-control" required>
                         </div>
 
 
                         <div class="col-md-12">
                         <label class="form-label"> Supplier <span class="text-danger">*</span> </label>
-                        <select name="supplier" [(ngModel)]="DtoModel.Status" class="form-control">
-                            <option *ngFor="let item of supplierArray" [value]="item.supplier_id">
+                        <select name="supplier" [(ngModel)]="DtoModel.SupplierSupplierId" class="form-control">
+                            <option *ngFor="let item of allSupplierRecordsArray" [value]="item.supplier_id">
                             {{ item.name }}
                             </option>
                         </select>

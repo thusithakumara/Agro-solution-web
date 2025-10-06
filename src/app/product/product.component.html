@@ -1,69 +1,144 @@
 <app-navbar></app-navbar>
+<div class="row">
+  <div class="col-sm-6" style="padding-left: 30px;">
+    <h3>Add products</h3>
+  </div>
+
+   <div class="col-sm-6" style="text-align: right;padding-top: 5px;padding-right: 50px;">
+      <button class="btn btn-danger"  title="Clear" (click)="ClearForm()"> <i class="fa fa-eraser" aria-hidden="true"></i> </button>
+  </div>
+
+</div>
+
+
 <form #productForm="ngForm" (ngSubmit)="onSubmit(productForm)">
 <div class="row" style="padding: 15px;">
+
+ 
+
   <div class="col-sm-6">
-   
     <div class="mb-3">
-      <label for="name" class="form-label">Name</label>
-      <input type="text" id="name" name="name" [(ngModel)]="product.name" required class="form-control">
+      <label for="name" class="form-label">Name <span class="text-danger"> * </span>  </label>
+      <input type="text" id="name" name="name" [(ngModel)]="product.name" required class="form-control" #nameRef="ngModel">
     </div>
 
-    <div class="mb-3">
-      <label for="status_" class="form-label">Status</label>
-      <select id="status_" name="status_" [(ngModel)]="product.status_" class="form-select">
-        <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
-      </select>
+    <div class="col-sm-12">
+      <div class="col-md-6" style="float: left;padding-right: 5px;">
+          <div class="mb-3">
+            <label for="status_" class="form-label">Status <span class="text-danger"> * </span>      </label>
+            <select id="status_" name="status_" [(ngModel)]="product.status_" class="form-select" required>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="PENDING">PENDING </option>
+              <option value="INACTIVE">INACTIVE</option>
+            </select>
+          
+         </div>
+      </div>
+
+       <div class="col-md-6"  style="float: left;padding-left: 5px;">
+         <div class="mb-3">
+          <label for="category_category_id" class="form-label">Category <span class="text-danger"> *</span> </label>
+          <select id="category_category_id" name="category_category_id" class="form-select" [(ngModel)]="product.category_category_id"  required>
+            <option *ngFor="let item of categoryArray" [value]="item.category_id">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+      </div>
     </div>
 
-     <div class="mb-3">
-      <label for="stock_price" class="form-label">Stock Price</label>
-      <input type="number" id="stock_price" name="stock_price" [(ngModel)]="product.stock_price" class="form-control">
+
+    
+    <div class="col-sm-12">
+      <div class="col-md-6" style="float: left;padding-right: 5px;">
+          <div class="mb-3">
+            <label for="stock_price" class="form-label">Stock Price <span class="text-danger"> *</span> </label>
+            <input type="number" id="stock_price" name="stock_price" [(ngModel)]="product.stock_price" class="form-control" required>
+          </div>
+      </div>
+
+       <div class="col-md-6"  style="float: left;padding-left: 5px;">
+          <div class="mb-3">
+            <label for="selling_price" class="form-label">Selling Price<span class="text-danger"> *</span> </label>
+            <input type="number" id="selling_price" name="selling_price" [(ngModel)]="product.selling_price" class="form-control" required>
+         </div>
+      </div>
     </div>
 
-     <div class="mb-3">
-      <label for="selling_price" class="form-label">Selling Price</label>
-      <input type="number" id="selling_price" name="selling_price" [(ngModel)]="product.selling_price" class="form-control">
+
+ 
+    <div class="col-sm-12">
+      <div class="col-md-6" style="float: left;padding-right: 5px;">
+           <div class="mb-3">
+            <label for="product_code" class="form-label">Product Code </label>
+            <input type="text" id="product_code" name="product_code" [(ngModel)]="product.product_code" class="form-control">
+          </div>
+      </div>
+
+       <div class="col-md-6"  style="float: left;padding-left: 5px;">
+           <div class="mb-3">
+            <label for="org_code" class="form-label"> Org Code </label>
+            <input type="text" id="org_code" name="org_code" [(ngModel)]="product.org_code" class="form-control">
+          </div>
+      </div>
     </div>
-
-
-    <div class="mb-3">
-      <label for="product_code" class="form-label">Product Code</label>
-      <input type="text" id="product_code" name="product_code" [(ngModel)]="product.product_code" class="form-control">
-    </div>
-
-     <div class="mb-3">
-      <label for="org_code" class="form-label">Org Code</label>
-      <input type="text" id="org_code" name="org_code" [(ngModel)]="product.org_code" class="form-control">
-    </div>
-
 
   </div>
+
+
+
    <div class="col-sm-6">
 
-    <div class="mb-3">
-      <label for="exp_date" class="form-label">Expiry Date</label>
-      <input type="date" id="exp_date" name="exp_date" [(ngModel)]="product.exp_date" class="form-control">
+    
+    <div class="col-sm-12">
+      <div class="col-md-4" style="float: left;padding-right: 5px;">
+          <div class="mb-3">
+            <label for="mfd_date" class="form-label">Manufacture Date <span class="text-danger"> *</span> </label>
+            <input type="date" id="mfd_date" name="mfd_date" [(ngModel)]="product.mfd_date" class="form-control" required>
+         </div>
+      </div>
+
+       <div class="col-md-4"  style="float: left;padding-left: 5px;">
+          <div class="mb-3">
+            <label for="exp_date" class="form-label">Expiry Date <span class="text-danger"> *</span> </label>
+            <input type="date" id="exp_date" name="exp_date" [(ngModel)]="product.exp_date" class="form-control" required>
+         </div>
+      </div>
+
+      <div class="col-md-4"  style="float: left;padding-left: 5px;">
+           <div class="mb-3">
+            <label for="looseProduct" class="form-label">Is Loose Product <span class="text-danger"> *</span> </label>
+            <select id="looseProduct" name="isLooseProduct" [(ngModel)]="product.is_loose_product" class="form-select" required>
+              <option value="1"> Yes </option>
+              <option value="0"> No </option>
+            </select>
+         </div>
+      </div>
+
     </div>
+
+    
+     <div class="mb-3" style="text-align: left;">
+       <label for="description" class="form-label">Stock <span class="text-danger"> *</span> </label>
+      
+        <input
+			id="typeahead-template"
+			type="text"
+			class="form-control col"
+			[(ngModel)]="selectedStock"
+			[ngbTypeahead]="searchStock"
+      [resultFormatter]="stockFormatter"
+			[inputFormatter]="stockFormatter" name="purches_purches_id"
+      [editable]="false"
+      required
+		/>
+
+    </div>
+  
 
     <div class="mb-3">
       <label for="unit_description" class="form-label">Unit Description</label>
       <input type="text" id="unit_description" name="unit_description" [(ngModel)]="product.unit_description" class="form-control">
-    </div>
-
-    <div class="form-check mb-3">
-      <input type="checkbox" id="is_loose_product" name="is_loose_product" [(ngModel)]="product.is_loose_product" class="form-check-input">
-      <label for="is_loose_product" class="form-check-label">Is Loose Product</label>
-    </div>
-
-    <div class="mb-3">
-      <label for="category_category_id" class="form-label">Category ID</label>
-      <input type="text" id="category_category_id" name="category_category_id" [(ngModel)]="product.category_category_id" class="form-control">
-    </div>
-
-    <div class="mb-3">
-      <label for="mfd_date" class="form-label">Manufacture Date</label>
-      <input type="date" id="mfd_date" name="mfd_date" [(ngModel)]="product.mfd_date" class="form-control">
     </div>
 
      <div class="mb-3">
@@ -71,14 +146,105 @@
       <textarea id="description" name="description" [(ngModel)]="product.description" class="form-control"></textarea>
     </div>
 
-
   </div>
+
+  <div class="col-sm-12">
+      <button style="border-radius: 0;" class="btn btn-success"> Add To List </button>
+  </div>
+
+</div>
+</form>
+
+
+
+
+
+<div class="row"style="padding-left: 10px;padding-right: 10px;">
+  <div class="col-sm-12" style="text-align: right;margin-bottom: 5px;"> 
+      <span class="badge bg-primary"> Qty: {{productsMasterArray.length}} </span>
+  </div>
+  <div class="col-sm-12" style="overflow-y: scroll;">
+
+ 
+
+      <table class="table table-bordered">
+    <thead>
+      <tr class="table-success">
+        <th>Name  <i style="cursor: pointer;color: blue;" (click)="shortByName('name')" class="fa fa-sort" aria-hidden="true"></i> </th>
+        <th>Stock Price   <i style="cursor: pointer;color: blue;" (click)="shortByName('stock_price')" class="fa fa-sort" aria-hidden="true"></i> </th>
+        <th>Selling Price <i style="cursor: pointer;color: blue;" (click)="shortByName('selling_price')" class="fa fa-sort" aria-hidden="true"></i></th>
+        <th>MFD Date</th>
+        <th>EXP Date</th>
+        <th>Status</th>
+        <th>Category</th>
+        <th>Product Code </th>
+        <th>Org Code   <i style="cursor: pointer;color: blue;" (click)="shortByName('org_code')" class="fa fa-sort" aria-hidden="true"></i> </th>
+        <th>Stock <i style="cursor: pointer;color: blue;" (click)="shortByName('purches_purches_id')" class="fa fa-sort" aria-hidden="true"></i>  </th>
+        <th>Action</th>
+        
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr  *ngFor="let product of productsMasterArray; let i = index" >
+        <td [style.background-color]="product.bg_color"> {{product.name}} </td>
+        <td [style.background-color]="product.bg_color" >{{product.stock_price | currency:'Rs. '}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.selling_price  | currency:'Rs. '}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.mfd_date}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.exp_date}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.status_}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.category_category_id}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.product_code}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.org_code}}</td>
+        <td [style.background-color]="product.bg_color" >{{product.purches_purches_Name}}</td>
+        <td [style.background-color]="product.bg_color" >
+          <button class="btn btn-info" style="border-radius: 0;" (click)="copyItem(i)"> <i class="fa fa-clone" aria-hidden="true"></i> </button> &nbsp;
+          <button class="btn btn-danger" style="border-radius: 0;" (click)="removeItem(i)"> <i class="fa fa-trash" aria-hidden="true"></i> </button>
+        </td>
+        
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+   <div class="col-sm-12" style="text-align: right;padding-right: 20px;margin-bottom: 50px;">
+      <button class="btn btn-success" *ngIf="productsMasterArray.length > 0" style="border-radius: 0;" (click)="openModel(actionConfirmModel, 'SAVE')"> <i class="fa fa-floppy-o" aria-hidden="true"></i> Save </button> &nbsp;
+      <button class="btn btn-danger"  *ngIf="productsMasterArray.length > 0" style="border-radius: 0;" (click)="openModel(actionConfirmModel, 'CLEAR_ALL')"> <i class="fa fa-trash" aria-hidden="true"></i> Clear All </button> &nbsp;
+      <button class="btn btn-info"  *ngIf="productsMasterArray.length > 0" style="border-radius: 0;"> <i class="fa fa-floppy-o" aria-hidden="true"></i> Export </button>
+   </div>
+
 </div>
 
 
-    
-
-    <button type="submit" class="btn btn-primary">Add Product</button>
-
-
-  </form>
+<!-- save confirm model -->
+<ng-template #actionConfirmModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title" *ngIf="actionName == 'SAVE'"> Save Product List</h4>
+		<h4 class="modal-title" id="modal-basic-title" *ngIf="actionName == 'CLEAR_ALL'"> Clear Product List</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.close('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		<form>
+			<div class="mb-3">
+				<label for="dateOfBirth" *ngIf="">Type answer to save </label>
+				<div class="input-group">
+          <table class="table">
+            <tbody>
+                  <tr>
+                    <td style="font-size: 20px;">  {{number1()}}  </td>
+                    <td style="font-size: 20px;">  +  </td>
+                    <td style="font-size: 20px;">  {{number2()}}  </td>
+                    <td> 	<input [(ngModel)]="inputNumber" name="inputNumber" type="number" style="width: 150px;height:40px;" /> </td>
+                  </tr>
+            </tbody>
+          </table>
+				</div>
+			</div>
+		</form>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-success" *ngIf="actionName == 'SAVE'" (click)="modal.close('Save click');confirmSaveAll()"> Save </button>
+		<button type="button" class="btn btn-outline-danger"  *ngIf="actionName == 'CLEAR_ALL'" (click)="modal.close('Save click');confirmClearAll()">Clear All</button>
+	</div>
+</ng-template>
