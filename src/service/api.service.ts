@@ -35,4 +35,12 @@ export class ApiService {
     });
   }
 
+
+ CreatePosrRequestUnAuthorized(urlPrefix: string, data: any): Observable<any> {
+    const finalUrl = `${this.apiUrl}${urlPrefix}`;
+    return this.http.post<any>(finalUrl, data, {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
 }

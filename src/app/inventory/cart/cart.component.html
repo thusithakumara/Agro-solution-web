@@ -1,0 +1,32 @@
+  <div class="col-md-12" style="height:250px;">
+        <table *ngIf="itemMasterArray().length > 0" class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="background-color: green;">Item</th>
+                    <th style="background-color: green;">Price</th>
+                    <th style="background-color: green;">Total</th>
+                    <th style="background-color: green;">Qty</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of itemMasterArray();let i = index">
+                    <td> {{item.name}}</td>
+                    <td>{{item.selling_price | currency:'Rs: '}} </td>
+                    <td>{{getItemTotal(item) | currency:'Rs: '}} </td>
+                    <td>
+                        <button  class="btn btn-primary" (click)="increaseItem(i)" > <i class="fa fa-plus" aria-hidden="true"></i> </button> 
+                            <span>&nbsp; {{item.qty}} &nbsp;</span>
+                        <button class="btn btn-warning" (click)="decreaseItem(i)" > <i class="fa fa-minus" aria-hidden="true"></i> </button> &nbsp;
+                        <button class="btn btn-danger" (click)="removeItems(i)" > <i class="fa fa-trash" aria-hidden="true"></i> </button> 
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+        <div *ngIf="itemMasterArray().length < 1" style="text-align: center;margin-top: 100px;">
+            <i  class="fa fa-shopping-cart"style="font-size: 100px; color: #ccc;" aria-hidden="true"></i>
+        </div> 
+
+
+ </div>

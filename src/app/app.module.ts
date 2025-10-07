@@ -13,6 +13,10 @@ import { StockComponent } from './stock/stock.component';
 import { SupplierComponent } from './supplier/supplier.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClientModule } from '@angular/common/http';
+import { CartComponent } from './inventory/cart/cart.component';
+import { ProductListComponent } from './inventory/product-list/product-list.component';
+import { UtilityComponent } from './inventory/utility/utility.component';
+import { OrderSummaryComponent } from './inventory/order-summary/order-summary.component';
 
 
 @NgModule({
@@ -24,7 +28,11 @@ import { HttpClientModule } from '@angular/common/http';
     CategoryComponent,
     ProductComponent,
     StockComponent,
-    SupplierComponent
+    SupplierComponent,
+    CartComponent,
+    ProductListComponent,
+    UtilityComponent,
+    OrderSummaryComponent
   ],
   imports: [
     BrowserModule,

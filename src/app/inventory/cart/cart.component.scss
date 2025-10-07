@@ -1,0 +1,27 @@
+ table {
+    
+      border-collapse: collapse;
+    }
+
+    thead, th {
+      position: sticky;
+      top: 0; /* keeps the header fixed */
+    }
+
+    th, td {
+     
+      text-align: left;
+    }
+
+    tbody {
+      display: block;
+      max-height: 200px; /* set your scroll height */
+      overflow-y: auto;
+      width: 100%;
+    }
+
+    thead, tbody tr {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }

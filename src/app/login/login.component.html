@@ -41,13 +41,7 @@
         <button type="submit" class="btn btn-primary w-100">Login</button>
       </form>
 
-      <!-- Message -->
-      <div class="text-center mt-3" *ngIf="loginMessage">
-        <p [class.text-success]="loginMessage.includes('✅')" [class.text-danger]="loginMessage.includes('❌')">
-          {{ loginMessage }}
-        </p>
-      </div>
-
+     
       <!-- Extra Links -->
       <div class="text-center mt-2">
         <a href="#" class="text-decoration-none">Forgot password?</a>

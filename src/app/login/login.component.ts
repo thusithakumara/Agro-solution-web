@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AlertService } from '../../service/alert.service';
+import { ApiService } from '../../service/api.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -10,16 +13,17 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class LoginComponent {
 
   loginForm: FormGroup;
-  submitted = false;
-  loginMessage = '';
 
-  constructor(private fb: FormBuilder) {
-    this.loginForm = this.fb.group({
+
+constructor(private apiService: ApiService , private alertService:AlertService , private fb: FormBuilder , private router: Router){
+   this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required]],
       remember: [false]
     });
-  }
+}
+
+ 
 
   // easy access for form fields
   get f() {
@@ -27,21 +31,34 @@ export class LoginComponent {
   }
 
   onSubmit() {
-    this.submitted = true;
-
+   
     if (this.loginForm.invalid) {
-      this.loginMessage = 'Please fill the form correctly.';
+      this.alertService.ShowErrorMessage("Please fill email and password");
       return;
     }
-
     const { email, password, remember } = this.loginForm.value;
-    console.log('Login Data:', { email, password, remember });
-
-    // demo login check
-    if (email === 'admin@test.com' && password === '123456') {
-      this.loginMessage = 'Login successful!';
-    } else {
-      this.loginMessage = ' Invalid credentials!';
+    let data ={
+      email: email,
+      password:  password,
     }
+
+    this.login(data);
+  }
+
+
+  login(data:any){
+     this.alertService.showWaitMessage("Please wait...");
+      this.apiService.CreatePosrRequestUnAuthorized("api/login/login" , data).subscribe({
+      next: (response) => {
+        
+        this.alertService.closeWaitMessage();
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Invalid Email Or Password");
+        console.error('Error in login:', err);
+      }
+    });
   }
 }

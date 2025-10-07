@@ -1,1 +1,18 @@
 <app-navbar></app-navbar>
+<div class="row">
+    <div class="col-sm-6">
+        <!-- start cart -->
+        <app-cart></app-cart>
+        <!-- end cart -->
+
+         <div class="col-md-12" style="height:130px;background-color: #ccc;">
+            <app-order-summary></app-order-summary>
+            <app-utility></app-utility>
+         </div>
+    </div>
+
+    <div class="col-sm-6" style="height:100vh;background-color: #fff;padding-left: 0px;padding-top: 3px;border-left:3px solid;border-left-color: green;">
+        <app-product-list></app-product-list>
+    </div>
+
+</div>
