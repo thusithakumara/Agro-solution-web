@@ -1,4 +1,5 @@
- <div class="col-md-5" style="float: left;">
+ <div class="row">
+ <div class="col-md-4" style="float: left;">
         <table class="table table-borderless" style="margin-top:5px;">
             <tbody>
             <tr>
@@ -9,19 +10,19 @@
                 <td class="summarytd-left">Total:</td>
                 <td class="summarytd-right"  >Rs: 500000</td>
             </tr>
-                <tr>
+            <tr>
                 <td  class="summarytd-left" >Discount:</td>
                 <td class="summarytd-right" >10%</td>
             </tr>
-                <tr>
-                <td  class="summarytd-left" >Discounted Total</td>
-                <td  class="summarytd-right">Rs: 4500</td>
+            <tr>
+                <td  class="summarytd-left" >Net Total</td>
+                <td  class="summarytd-right">  <span class="badge bg-success"> Rs: 4500 </span>  </td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<div class="col-md-4" style="float: left;background-color: aquamarine;">
+<div class="col-md-4" style="float: left;border-left: 2px solid;border-left-color: green;border-right: 2px solid;border-right-color: green;">
     <table class="table table-borderless">
         <tbody>
             <tr>
@@ -34,10 +35,30 @@
             </tr>
             <tr>
                 <td class="cashSummarytd-left">Profit </td>
-                <td class="cashSummarytd-right">Rs: 4500</td>
+                <td class="cashSummarytd-right"> <span class="badge bg-info">Rs:200</span> </td>
             </tr>
         </tbody>
     </table>
 </div>
 
-<!-- <div class="col-md-2" style="float: left;text-align: right;padding-left: 100px;"></div> -->
+ <div class="col-md-4" style="float: left;margin-top: 5px;padding-right: 20px;"> 
+    <table style="width: 100%;" >
+        <tbody>
+            <tr>
+                <td> <button type="button" class="btn btn-primary" style="width: 100px;height: 50px;">Cart</button>  </td>
+                <td> <button type="button" class="btn btn-danger" style="width: 100px;height: 50px;">Clear All</button>  </td>
+            </tr>
+             <tr>
+                <td colspan="2"> 
+                     <div class="btn-group" style="width: 215px;height: 50px;margin-top: 5px;">
+                        <button type="button" class="btn btn-primary"> Save </button>
+                        <button type="button" class="btn btn-success"> Reload</button>
+                     </div>     
+                </td>
+                
+            </tr>
+           
+        </tbody>
+    </table>
+ </div>  
+ </div>

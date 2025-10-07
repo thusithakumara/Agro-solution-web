@@ -50,7 +50,10 @@ constructor(private apiService: ApiService , private alertService:AlertService ,
      this.alertService.showWaitMessage("Please wait...");
       this.apiService.CreatePosrRequestUnAuthorized("api/login/login" , data).subscribe({
       next: (response) => {
-        
+        localStorage.setItem("USER_DATA_ID", response.user_id);
+        localStorage.setItem("USER_DATA_NAME", response.firstName);
+        localStorage.setItem("USER_DATA_TOKEN", response.token);
+        localStorage.setItem("USER_DATA", response);
         this.alertService.closeWaitMessage();
         this.router.navigate(['/dashboard']);
       },
