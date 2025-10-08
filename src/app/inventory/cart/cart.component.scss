@@ -25,3 +25,11 @@
       width: 100%;
       table-layout: fixed;
     }
+
+    .centered {
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  align-items: center;     /* vertical centering */
+  height: 250px;           /* required for vertical centering */
+  border: 1px solid #ccc;  /* optional, just for demo */
+}

@@ -4,19 +4,19 @@
             <tbody>
             <tr>
                 <td class="summarytd-left">Items:</td>
-                <td class="summarytd-right"  >10</td>
+                <td class="summarytd-right"  >{{productstore.GetItemCount()}}</td>
             </tr>
             <tr>
                 <td class="summarytd-left">Total:</td>
-                <td class="summarytd-right"  >Rs: 500000</td>
+                <td class="summarytd-right"  > {{productstore.GetItemTotalAmount() |currency:'Rs: '}}</td>
             </tr>
             <tr>
                 <td  class="summarytd-left" >Discount:</td>
-                <td class="summarytd-right" >10%</td>
+                <td class="summarytd-right" >0%</td>
             </tr>
             <tr>
                 <td  class="summarytd-left" >Net Total</td>
-                <td  class="summarytd-right">  <span class="badge bg-success"> Rs: 4500 </span>  </td>
+                <td  class="summarytd-right">  <span class="badge bg-success"> {{productstore.GetItemTotalAmount() |currency:'Rs: '}} </span>  </td>
             </tr>
         </tbody>
     </table>
@@ -37,6 +37,10 @@
                 <td class="cashSummarytd-left">Profit </td>
                 <td class="cashSummarytd-right"> <span class="badge bg-info">Rs:200</span> </td>
             </tr>
+             <tr>
+                <td class="cashSummarytd-left">Customer </td>
+                <td class="cashSummarytd-right"> Thusith Kumara </td>
+            </tr>
         </tbody>
     </table>
 </div>
@@ -45,14 +49,14 @@
     <table style="width: 100%;" >
         <tbody>
             <tr>
-                <td> <button type="button" class="btn btn-primary" style="width: 100px;height: 50px;">Cart</button>  </td>
-                <td> <button type="button" class="btn btn-danger" style="width: 100px;height: 50px;">Clear All</button>  </td>
+                <td> <button type="button" (click)="openModel(cartmodel)" class="btn btn-primary" style="width: 100px;height: 50px;"> <i class="fa fa-shopping-cart" aria-hidden="true"></i> {{productstore.getAll().length}} | {{productstore.GetItemCount()}} </button>  </td>
+                <td> <button type="button" class="btn btn-danger" style="width: 100px;height: 50px;" (click)="RemoveAll()">Clear All</button>  </td>
             </tr>
              <tr>
                 <td colspan="2"> 
                      <div class="btn-group" style="width: 215px;height: 50px;margin-top: 5px;">
-                        <button type="button" class="btn btn-primary"> Save </button>
-                        <button type="button" class="btn btn-success"> Reload</button>
+                        <button type="button" class="btn btn-primary" (click)="saveCart()"> Save </button>
+                        <button type="button" class="btn btn-success" (click)="opensmModel(savedItemmodel)"> Reload</button>
                      </div>     
                 </td>
                 
@@ -62,3 +66,79 @@
     </table>
  </div>  
  </div>
+
+ <!-- cart model -->
+ <ng-template #cartmodel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Cart Items</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="height: 500px;overflow: scroll;">
+		
+         <table  class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="background-color: #008000;color: #fff;">Item</th>
+                    <th style="background-color:green;color: #fff;">Price</th>
+                    <th style="background-color:#008000;color: #fff;">Total</th>
+                    <th style="background-color:#008000;color: #fff;">Available</th>
+                    <th style="background-color:#008000;color: #fff;">Unit Description</th>
+                    <th style="background-color:#008000;color: #fff;">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of productstore.getAll();let i = index">
+                    <td> {{item.name}}</td>
+                    <td>{{item.selling_price | currency:'Rs: '}} </td>
+                    <td>{{item.total | currency:'Rs: '}} </td>
+                    <td>{{item.stockCount }} </td>
+                    <td>{{item.unit_description }} </td>
+                    <td>{{item.description }} </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>
+
+<!-- for saved order model -->
+ <ng-template #savedItemmodel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Saved Orders </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="max-height: 500px;overflow: scroll;">
+		
+         <table  class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="background-color: #008000;color: #fff;">ID</th>
+                    <th style="background-color:green;color: #fff;">Date Time</th>
+                    <th style="background-color:green;color: #fff;">Name</th>
+                    <th  style="background-color:green;color: #fff;">Action</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of savedcartStore.getAll();let i = index">
+                    <td> {{item.id}}</td>
+                    <td>{{item.savedOn | date:'yyyy-MM-dd HH:mm:ss' }} </td>
+                    <td>{{item.key }} </td>
+                    <td>
+                        <button class="btn btn-info" (click)="addToCartFromSaved(item)"> <i class="fa fa-shopping-cart" aria-hidden="true"></i> Select </button> &nbsp;&nbsp;
+                        <button class="btn btn-danger" (click)="removeSavedItem(item)"> <i class="fa fa-trash" aria-hidden="true"></i> Remove </button> 
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>
