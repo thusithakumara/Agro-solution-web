@@ -1,30 +1,30 @@
- <div class="col-md-5" style="float: left;background-color: #fff;">
+ <div class="col-md-5" style="float: left;background-color: #fff;padding-top: 5px;padding-left: 5px;">
 
                 <table class="table-bordered">
                     <tbody>
                     
                     <tr>
-                        <td class="calTD"><button class="btn btn-info btn-calc">7</button></td>
-                        <td class="calTD"><button class="btn btn-info btn-calc">8</button></td>
-                        <td class="calTD"><button class="btn btn-info btn-calc">9</button></td>
+                        <td class="calTD"><button (click)="onNumberPress(7)" class="btn btn-numbers btn-calc">7</button></td>
+                        <td class="calTD"><button (click)="onNumberPress(8)" class="btn btn-numbers btn-calc">8</button></td>
+                        <td class="calTD"><button (click)="onNumberPress(9)" class="btn btn-numbers btn-calc">9</button></td>
                         
                     </tr>
                     <tr>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">4</button></td>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">5</button></td>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">6</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(4)" class="btn btn-numbers btn-calc">4</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(5)" class="btn btn-numbers btn-calc">5</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(6)" class="btn btn-numbers btn-calc">6</button></td>
                         
                     </tr>
                     <tr>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">1</button></td>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">2</button></td>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">3</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(1)" class="btn btn-numbers btn-calc">1</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(2)" class="btn btn-numbers btn-calc">2</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(3)" class="btn btn-numbers btn-calc">3</button></td>
                       
                     </tr>
                     <tr>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">0</button></td>
-                        <td class="calTD" ><button class="btn btn-light btn-calc">00</button></td>
-                        <td class="calTD" ><button class="btn btn-success btn-calc">X</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(0)" class="btn btn-numbers btn-calc">0</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(10)" class="btn btn-numbers btn-calc">00</button></td>
+                        <td class="calTD" ><button (click)="onNumberPress(-1)" class="btn btn-danger btn-calc">X</button></td>
                     </tr>
                     </tbody>
                 </table>
@@ -34,9 +34,9 @@
 <div class="col-md-7" style="float: left;background-color:#fff">
     <div>
         <div class="input-group mb-3" style="margin-top: 3px;padding-right: 3px;padding-left: 3px;">
-        <input type="text" class="form-control" placeholder="Product Code" style="border-radius: 0px;">
+        <input type="text" name="productCode" [(ngModel)]="productCode" class="form-control" placeholder="Product Code" style="border-radius: 0px;">
         <div class="input-group-append">
-            <button class="btn btn-info" style="border-radius: 0px;width: 100px;" type="button"> Add </button>
+            <button class="btn btn-info" (click)="addProduct()" style="border-radius: 0px;width: 100px;" type="button"> Add </button>
         </div>
         </div>
     </div>
@@ -46,7 +46,7 @@
         <tr>
             <td> <button class="btn btn-success" (click)="openDiscountModel(discountModel)" style="width: 160px;border-radius: 0px;"> <i class="fa fa-percent" aria-hidden="true"></i> Add Discount </button> </td>
             <td> <button class="btn btn-info" (click)="openLgModel(customerModel)" style="width: 160px;border-radius: 0px;"> <i class="fa fa-user-plus" aria-hidden="true"></i> Add Customer </button> </td>
-            <td rowspan="3"> <button class="btn btn-danger btn-reset" style="width: 50px;height:150px;border-radius: 0px;"> 
+            <td rowspan="3"> <button class="btn btn-danger btn-reset" (click)="onResetAll()" style="width: 50px;height:150px;border-radius: 0px;"> 
                 <i class="fa fa-undo" aria-hidden="true"></i> 
             </button> 
             </td>
@@ -80,7 +80,7 @@
                <div class="input-group mb-3">
                     <input type="text" class="form-control" (keyup.enter)="onDiscountSearch()" [(ngModel)]="discountCode" name="discountCode" placeholder="Enter code" >
                      <div class="input-group-append">
-                        <button class="btn btn-primary" (click)="searchDiscount()"> Search </button>
+                        <button class="btn btn-info" (click)="searchDiscount()"> Search </button>
                      </div>
                </div>
             </div>
@@ -107,7 +107,8 @@
                 <td> {{item.name}} </td>
                 <td> {{item.discount_amount}} % </td>
                 <td> 
-                    <button (click)="onSelectDiscount(item);modal.close('selected')" class="btn btn-success"> Select </button>
+                    <button (click)="onSelectDiscount(item);modal.close('selected')" class="btn btn-success"> Select </button> &nbsp;
+                    <button (click)="onSelectDiscountAndNext(item , customerModel);modal.close('selected')" class="btn btn-primary"> Select & Next </button>
                 </td>
 
             </tr>
@@ -141,7 +142,7 @@
             </div>
             <input type="text" class="form-control" style="border-radius: 0 !important;" (keyup.enter)="searchCustomer()" [(ngModel)]="customerSearchValue" name="customerSearchValue" placeholder="Type here" >
             <div class="input-group-append">
-                <button class="btn btn-primary" (click)="searchCustomer()"> Search </button>
+                <button class="btn btn-info" (click)="searchCustomer()"> Search </button>
             </div>
         </div>
        
@@ -163,7 +164,9 @@
                 <td> {{item.phone}} </td>
                 <td> {{item.village}} </td>
                 <td> 
-                    <button (click)="onSelectCustomer(item);modal.close('selected')" class="btn btn-success"> Select </button>
+                    <button (click)="onSelectCustomer(item);modal.close('selected')" class="btn btn-success"> Select </button> &nbsp;
+                    <button (click)="onSelectCustomerAndNext(item, cashModel);modal.close('selected')" class="btn btn-primary"> Select & Next</button>
+
                 </td>
 
             </tr>

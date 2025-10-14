@@ -5,6 +5,8 @@ import { AlertService } from '../../../service/alert.service';
 import { ApiService } from '../../../service/api.service';
 import { BillingStore } from '../../../Store/BillingStore ';
 import { Router } from '@angular/router';
+import { ProductStore } from '../../../Store/ProductStore';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-utility',
@@ -21,8 +23,9 @@ export class UtilityComponent implements OnInit {
   customerSearchValue = "";
   customerSearchType = "search";
   cashAmount = "";
+  productCode = "";
 
-  constructor(private alertService: AlertService , private apiService: ApiService , public billingStore : BillingStore, private router:Router ){
+  constructor(private alertService: AlertService , private apiService: ApiService ,public cartStore: ProductStore,  public billingStore : BillingStore, private router:Router ){
 
   }
 
@@ -86,6 +89,15 @@ export class UtilityComponent implements OnInit {
   }
 
 
+  onSelectDiscountAndNext(item:any, customerModel:TemplateRef<any>){
+    let  	discountId = item.discount_id;
+    let  	discountAmount = item.discount_amount;
+    this.billingStore.setDiscount(discountId,discountAmount);
+    this.modalService.open(customerModel, { size: 'lg' });
+  }
+
+
+
   searchCustomer(){
      if(this.customerSearchValue.trim() == "" ){
         this.alertService.ShowErrorMessage("Enter some value");
@@ -134,6 +146,13 @@ export class UtilityComponent implements OnInit {
     this.billingStore.setCustomer(customerId,customerName);
   }
 
+  onSelectCustomerAndNext(item:any, cashModel:TemplateRef<any>){
+     let customerId = item.customer_id;
+    let customerName = item.name;
+     this.billingStore.setCustomer(customerId,customerName);
+     this.modalService.open(cashModel, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+  }
+
   onTypeCash(event: any){
      const charCode =  event.keyCode;
     if (charCode < 48 || charCode > 57) {
@@ -148,6 +167,95 @@ export class UtilityComponent implements OnInit {
 
   openInvoice(){
     this.router.navigate(["invoice"])
+  }
+
+  addProduct(){
+    
+    if(this.productCode.trim() != "" ){
+
+          let founded:any = this.cartStore.getItemByCode(this.productCode);
+          if(founded !== undefined ){
+            founded.qty++;
+            founded.total = founded.selling_price * founded.qty;
+            this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+          } else{
+            this.loadSearchingProduct();
+          }
+
+
+    }
+  }
+
+
+    loadSearchingProduct(){
+     this.alertService.showWaitMessage("Please wait...");
+      this.apiService.getRecord("product/product/" + this.productCode + "/ACTIVE/").subscribe({
+      next: (response) => {
+      console.log(response)
+        if(response != null){
+
+        if(response.stockCount > 1 ){
+        let item = response
+         const copiedItem = { ...item };
+          copiedItem["qty"] = 1;
+          copiedItem["total"] = copiedItem.selling_price * 1;
+          this.cartStore.addOne(copiedItem);
+          this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+           this.alertService.closeWaitMessage();
+         
+        } else{
+          this.alertService.ShowInfoMessage("Out of Stock" , "This product out of stock")
+        }
+      } else{
+        this.alertService.ShowInfoMessage("Not available" , "This product not avilable");
+      }
+      this.productCode = "";
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadSearchingProduct:', err);
+      }
+    });
+  }
+
+
+  onResetAll(){
+    
+     Swal.fire({
+      title: "Clear All",
+      text: "Do you want to Clear All?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes"
+    }).then((result) => {
+      if (result.isConfirmed) {
+       this.cartStore.removeAll();
+       this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+       this.billingStore.reset();
+      }
+    });
+  
+  }
+
+
+
+  onNumberPress(input:number){
+    let amount = this.billingStore.getCash() ?? 0;
+    let amountStr = amount + "";
+   
+    if(input === -1 ){
+       let result =  amountStr.slice(0, -1); 
+        this.billingStore.setCash(Number(result));
+    }else if(input === 10){
+       let result = amountStr + "00"; 
+        this.billingStore.setCash(Number(result))
+    } else {
+       let result =  amountStr  + input + ""; 
+        this.billingStore.setCash(Number(result))
+    }
   }
 
 }

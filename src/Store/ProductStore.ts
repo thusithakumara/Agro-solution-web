@@ -83,9 +83,13 @@ export class ProductStore extends signalStore(
   },
 
     // Select a product by ID
-    selectProduct(id: number) {
-      patchState(store, { selectedId: id });
-    },
+    getItem(id: number): ProductModel | undefined {
+    return store.products().find((p) => p.id === id);
+  },
+   getItemByCode(code: string): ProductModel | undefined {
+    return store.products().find((p) => p.product_code === code );
+  },
+
   })),
 
   // Computed properties

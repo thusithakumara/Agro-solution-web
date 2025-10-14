@@ -1,10 +1,11 @@
-import { Component, computed, OnInit, signal, Signal } from '@angular/core';
+import { Component, computed, OnInit, signal, Signal, TemplateRef ,inject} from '@angular/core';
 import { AlertService } from '../../../service/alert.service';
 import { ApiService } from '../../../service/api.service';
 import { DataShareService } from '../../../service/data-share.service';
 import { ProductStore } from '../../../Store/ProductStore';
 import { SavedProductStore } from '../../../Store/SavedProductStore';
 import { BillingStore } from '../../../Store/BillingStore ';
+import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-product-list',
@@ -18,9 +19,11 @@ export class ProductListComponent implements OnInit {
  limit = signal<number>(20);
  to = computed(() => this.from() + this.limit());
  productMasterArray:any = [];
+ searchkeyword= "";
+ viewMoreItem:any = {};
+  private modalService = inject(NgbModal);
 
-
-
+  
   ngOnInit(): void {
    this.loadAllProduct();
   }
@@ -53,12 +56,74 @@ export class ProductListComponent implements OnInit {
 
 
   addToCart(item:any){
-    //qty: 1,
-    //     total: 350,
-    const copiedItem = { ...item };
-    copiedItem["qty"] = 1;
-    copiedItem["total"] = copiedItem.selling_price * 1;
-    this.cartStore.addOne(copiedItem);
-     this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+    
+    let founded = this.cartStore.getItem(item.id);
+    if(founded == undefined ){
+        const copiedItem = { ...item };
+        copiedItem["qty"] = 1;
+        copiedItem["total"] = copiedItem.selling_price * 1;
+        this.cartStore.addOne(copiedItem);
+        this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+    } else {
+      founded.qty++;
+      founded.total = founded.selling_price * founded.qty;
+      this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
+    }
   }
+
+  searchProduct(){
+    if(this.searchkeyword.trim() == "" ){
+      this.alertService.ShowErrorMessage("Please Enter keywords");
+     
+    } else{
+
+      this.loadSearchingProduct();
+    }
+  }
+
+
+  loadSearchingProduct(){
+     this.alertService.showWaitMessage("Please wait...");
+      this.apiService.getRecord("product/search/0/50/ACTIVE/" + this.searchkeyword).subscribe({
+      next: (response) => {
+       this.productMasterArray = response;
+       this.alertService.closeWaitMessage();
+       console.log(response)
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+  }
+
+
+
+ onResetSearch(){
+  this.searchkeyword = "";
+  this.loadAllProduct();
+ }
+
+ onCheckSearch(evt:any){
+    if(this.searchkeyword.trim() == ""){
+      this.loadAllProduct();
+    }
+ }
+
+
+ onOpenViewMore(item:any, content: TemplateRef<any>){
+   this.viewMoreItem = item;
+   this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+  
+ }
+
+
+ OnOpenCustomerRegistration(){
+  let data = {key:"OPEN_NEW_CUSTOMER_MODEL"  }
+  this.dataShareService.setData(data);
+ }
+ 
 }
+
+

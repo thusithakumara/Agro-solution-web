@@ -1,0 +1,108 @@
+ <!-- cart model -->
+ <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)" novalidate>
+ <ng-template #customerModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Cart Items</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="height: 500px;overflow: scroll;">
+		
+
+    <!-- NAME -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        class="form-control"
+        required
+        minlength="2"
+        [(ngModel)]="model.name"
+        #nameModel="ngModel"
+        placeholder="Enter full name"
+      />
+      <div *ngIf="nameModel.invalid && (nameModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+        <div *ngIf="nameModel.errors?.['required']">Name is required.</div>
+        <div *ngIf="nameModel.errors?.['minlength']">Name must be at least 2 characters.</div>
+      </div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="phone">Phone</label>
+      <input  id="phone"  name="phone"  type="tel" class="form-control" 
+        (keypress)="allowOnlyNumber($event)"
+       [(ngModel)]="model.phone"  #phoneModel="ngModel" placeholder="Enter Phone" maxlength="10" minlength="10" />
+      <div *ngIf="phoneModel.invalid && (phoneModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+        <div *ngIf="phoneModel.errors?.['required']"> Phone is required.</div>
+        <div *ngIf="phoneModel.errors?.['maxlength']"> Phone should have 10 numbers.</div>
+      </div>
+    </div>
+
+    <!-- CODE -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="code">Code</label>
+      <input
+        id="code"
+        name="code"
+        type="text"
+        class="form-control"
+        maxlength="10"
+        [(ngModel)]="model.code"
+        readonly
+        #codeModel="ngModel"
+      />
+    </div>
+
+    
+     <div class="form-group" style="margin-bottom:1rem;">
+      <label for="nic">NIC</label>
+      <input
+        id="nic"
+        name="nic"
+        type="text"
+        class="form-control"
+        maxlength="12"
+        [(ngModel)]="model.nic"
+        #nicModel="ngModel"
+        placeholder="National ID (NIC)"
+      />
+    </div>
+
+
+
+    <!-- DESCRIPTION -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="4"
+        class="form-control"
+        [(ngModel)]="model.description"
+        #descModel="ngModel"
+        maxlength="500"
+        placeholder="Optional description (max 500 chars)"
+      ></textarea>
+      <div *ngIf="descModel.invalid && (descModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+        <div *ngIf="descModel.errors?.['maxlength']">Description cannot exceed 500 characters.</div>
+      </div>
+      <div style="font-size:0.8rem; color:#666; margin-top:0.25rem;">
+        {{ model.description?.length || 0 }}/500
+      </div>
+    </div>
+
+   
+    <button type="button" class="btn btn-secondary" (click)="onReset(userForm)" style="margin-left:0.5rem;">Reset</button>
+    
+    
+    
+    
+</div>
+<div class="modal-footer">
+    <button type="submit" class="btn btn-primary" [disabled]="userForm.valid">Submit</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+</div>
+</ng-template>
+</form>

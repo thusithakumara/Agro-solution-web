@@ -42,7 +42,7 @@ export class OrderSummaryComponent implements OnInit {
       if (result.isConfirmed) {
        this.productstore.removeAll();
        this.billingStore.setTotal(this.productstore.GetItemTotalAmount());
-       this.billingStore.reset();
+       //this.billingStore.reset();
       }
     });
   }
