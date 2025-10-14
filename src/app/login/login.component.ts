@@ -48,7 +48,7 @@ constructor(private apiService: ApiService , private alertService:AlertService ,
 
   login(data:any){
      this.alertService.showWaitMessage("Please wait...");
-      this.apiService.CreatePosrRequestUnAuthorized("api/login/login" , data).subscribe({
+      this.apiService.CreatePostRequestUnAuthorized("api/login/login" , data).subscribe({
       next: (response) => {
         localStorage.setItem("USER_DATA_ID", response.user_id);
         localStorage.setItem("USER_DATA_NAME", response.firstName);

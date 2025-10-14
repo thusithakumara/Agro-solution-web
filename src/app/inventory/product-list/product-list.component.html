@@ -20,74 +20,31 @@
             <table class="table table-bordered table-striped table-hover align-middle">
         <thead class="table-success text-center">
           <tr>
-            <th scope="col">#</th>
+          
             <th scope="col">Product Name</th>
             <th scope="col">Price (LKR)</th>
             <th scope="col">Expired On</th>
             <th scope="col">ORG Code</th>
-            <th scope="col">Status</th>
+            <th scope="col">Qty</th>
+            
             <th scope="col">Action</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
+          <tr *ngFor="let item of productMasterArray">
+           
+            <td> {{item.name}} </td>
+            <td> {{item.selling_price | currency:'Rs: '}} </td>
+            <td> {{item.exp_date | date:'yyyy-MM-dd'}} </td>
+            <td> {{item.org_code}} </td>
+            <td> {{item.stockCount}} </td>
+      
+  
+            <td> <button (click)="addToCart(item)" *ngIf="item.stockCount > 0"  class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button>
+                 <span *ngIf="item.stockCount < 1" class="badge bg-danger"> Out of stock</span>
+            </td>
           </tr>
-           <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
-          </tr>
-
-           <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
-          </tr>
-           <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
-          </tr>
-           <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
-          </tr>
-
-           <tr>
-            <th scope="row">1</th>
-            <td>Tomatoes</td>
-            <td>Rs: 5000</td>
-            <td> 2025/10/10 </td>
-            <td> 10001 </td>
-            <td>  <span class="badge bg-success">Available</span> </td>
-            <td> <button class="btn btn-success btn-sm"> <i class="fa fa-cart-plus" aria-hidden="true"></i> Select </button> </td>
-          </tr>
-       
-
+     
      
         </tbody>
       </table>

@@ -29,40 +29,186 @@
                     </tbody>
                 </table>
                 
-              </div>
+</div>
 
-              <div class="col-md-7" style="float: left;background-color:#fff">
-                <div>
-                  <div class="input-group mb-3" style="margin-top: 3px;padding-right: 3px;padding-left: 3px;">
-                    <input type="text" class="form-control" placeholder="Product Code" style="border-radius: 0px;">
-                    <div class="input-group-append">
-                        <button class="btn btn-info" style="border-radius: 0px;width: 100px;" type="button"> Add </button>
-                    </div>
-                    </div>
-                </div>
-               
-                
-                <table class="table table-bordered">
-                    <tbody>
-                    
+<div class="col-md-7" style="float: left;background-color:#fff">
+    <div>
+        <div class="input-group mb-3" style="margin-top: 3px;padding-right: 3px;padding-left: 3px;">
+        <input type="text" class="form-control" placeholder="Product Code" style="border-radius: 0px;">
+        <div class="input-group-append">
+            <button class="btn btn-info" style="border-radius: 0px;width: 100px;" type="button"> Add </button>
+        </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <tbody>
+        <tr>
+            <td> <button class="btn btn-success" (click)="openDiscountModel(discountModel)" style="width: 160px;border-radius: 0px;"> <i class="fa fa-percent" aria-hidden="true"></i> Add Discount </button> </td>
+            <td> <button class="btn btn-info" (click)="openLgModel(customerModel)" style="width: 160px;border-radius: 0px;"> <i class="fa fa-user-plus" aria-hidden="true"></i> Add Customer </button> </td>
+            <td rowspan="3"> <button class="btn btn-danger btn-reset" style="width: 50px;height:150px;border-radius: 0px;"> 
+                <i class="fa fa-undo" aria-hidden="true"></i> 
+            </button> 
+            </td>
+            
+        </tr>
+            <tr>
+            <td> <button class="btn btn-warning" (click)="openInvoice()" style="width: 160px;border-radius: 0px;"> <i class="fa fa-list" aria-hidden="true"></i> Invoice </button> </td>
+            <td> <button class="btn btn-info" (click)="openModel(cashModel)" style="width: 160px;border-radius: 0px;"><i class="fa fa-money" aria-hidden="true"></i> Cash </button> </td>
+            
+        </tr>
+            <tr>
+            <td colspan="2"> <button class="btn btn-success " style="width: 330px;height:50px;border-radius: 0;" > <i class="fa fa-floppy-o" aria-hidden="true"></i> Submit </button> </td>
+            
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+<!-- for discount  model -->
+ <ng-template #discountModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Add Discount </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="max-height: 500px;overflow: scroll;">
+		
+       <div class="row">
+            <div class="col-md-7">
+               <div class="input-group mb-3">
+                    <input type="text" class="form-control" (keyup.enter)="onDiscountSearch()" [(ngModel)]="discountCode" name="discountCode" placeholder="Enter code" >
+                     <div class="input-group-append">
+                        <button class="btn btn-primary" (click)="searchDiscount()"> Search </button>
+                     </div>
+               </div>
+            </div>
+
+             <div class="col-md-5" style="text-align: right;padding-right: 20px;">
+                <button class="btn btn-danger" (click)="onRemoveDiscount()">Remove Discount</button>
+             </div>
+       </div> 
+      
+       
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                        <th class="discount_th">Code</th>
+                        <th class="discount_th">Name</th>
+                        <th class="discount_th">Discount</th>
+                        <th class="discount_th">Action</th>
+                </tr>
+              
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of discountArray">
+                <td> {{item.code}} </td>
+                <td> {{item.name}} </td>
+                <td> {{item.discount_amount}} % </td>
+                <td> 
+                    <button (click)="onSelectDiscount(item);modal.close('selected')" class="btn btn-success"> Select </button>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>
+
+
+<!-- for cusstomer   model -->
+ <ng-template #customerModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Add customer </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="max-height: 500px;overflow: scroll;">
+		
+        <div class="input-group mb-3">
+            <div class="input-group-prepend" style="border-radius: 0 !important;">
+                <select class="form-control" name="customerSearchType" [(ngModel)]="customerSearchType" style="background-color: #ccc;border-top-right-radius: 0 !important;">
+                    <option value="search">All</option>
+                    <option value="phone">phone</option>
+                    <option value="code">Code</option>
+                    <option value="name">Name</option>
+                    <option value="nic">NIC</option>
+                </select>
+            </div>
+            <input type="text" class="form-control" style="border-radius: 0 !important;" (keyup.enter)="searchCustomer()" [(ngModel)]="customerSearchValue" name="customerSearchValue" placeholder="Type here" >
+            <div class="input-group-append">
+                <button class="btn btn-primary" (click)="searchCustomer()"> Search </button>
+            </div>
+        </div>
+       
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                       <th class="discount_th">Name</th>
+                        <th class="discount_th">Code</th>
+                        <th class="discount_th">Phone</th>
+                        <th class="discount_th">Village</th>
+                        <th class="discount_th">Action</th>
+                </tr>
+              
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of customerArray">
+                <td> {{item.name}} </td>
+                <td> {{item.code}} </td>
+                <td> {{item.phone}} </td>
+                <td> {{item.village}} </td>
+                <td> 
+                    <button (click)="onSelectCustomer(item);modal.close('selected')" class="btn btn-success"> Select </button>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>
+
+<!-- for cash  model -->
+ <ng-template #cashModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Cash </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		
+            <table class="table table-bordered">
+                <thead>
                     <tr>
-                        <td> <button class="btn btn-success" style="width: 160px;border-radius: 0px;"> <i class="fa fa-percent" aria-hidden="true"></i> Add Discount </button> </td>
-                        <td> <button class="btn btn-info" style="width: 160px;border-radius: 0px;"> <i class="fa fa-user-plus" aria-hidden="true"></i> Add Customer </button> </td>
-                        <td rowspan="3"> <button class="btn btn-danger btn-reset" style="width: 50px;height:150px;border-radius: 0px;"> 
-                            <i class="fa fa-undo" aria-hidden="true"></i> 
-                        </button> 
-                       </td>
-                       
+                        <th style="background-color: green;color: #fff;"> Net Total </th>
+                        <th style="background-color: green;color: #fff;"> Balance </th>
+                        <th style="background-color: green;color: #fff;"> Customer </th>
                     </tr>
-                     <tr>
-                        <td> <button class="btn btn-warning" style="width: 160px;border-radius: 0px;"> <i class="fa fa-list" aria-hidden="true"></i> Invoice </button> </td>
-                        <td> <button class="btn btn-info" style="width: 160px;border-radius: 0px;"><i class="fa fa-money" aria-hidden="true"></i> Cash </button> </td>
-                       
+                </thead>
+                <tbody>
+                    <tr>
+                        <td> {{billingStore.getNetTotal()| currency:'Rs: ' }} </td>
+                        <td>  {{billingStore.getBalance()}} </td>
+                        <td>  {{billingStore.getCustomerName()}}</td>
                     </tr>
-                      <tr>
-                        <td colspan="2"> <button class="btn btn-success " style="width: 330px;height:50px;border-radius: 0;" > <i class="fa fa-floppy-o" aria-hidden="true"></i> Submit </button> </td>
-                       
-                    </tr>
-                    </tbody>
-                </table>
-              </div>
+                </tbody>
+            </table>
+
+          <div class="mb-3">
+            <label for="cash" class="form-label"> Cash <span class="text-danger"> *</span> </label>
+            <input type="text" class="form-control"[(ngModel)]="cashAmount" (keyup)="onTypeCashAmount()" (keypress)="onTypeCash($event)" name="cash" id="cash" placeholder="Enter cash">
+          </div>
+
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>

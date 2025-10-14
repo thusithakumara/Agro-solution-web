@@ -12,11 +12,11 @@
             </tr>
             <tr>
                 <td  class="summarytd-left" >Discount:</td>
-                <td class="summarytd-right" >0%</td>
+                <td class="summarytd-right" >Rs:  {{billingStore.getDiscountAmount() ?? " 0 "}} </td>
             </tr>
             <tr>
                 <td  class="summarytd-left" >Net Total</td>
-                <td  class="summarytd-right">  <span class="badge bg-success"> {{productstore.GetItemTotalAmount() |currency:'Rs: '}} </span>  </td>
+                <td  class="summarytd-right">  <span class="badge bg-success"> {{billingStore.getNetTotal() |currency:'Rs: '}} </span>  </td>
             </tr>
         </tbody>
     </table>
@@ -27,19 +27,19 @@
         <tbody>
             <tr>
                 <td class="cashSummarytd-left" >Cash:</td>
-                <td class="cashSummarytd-right" >Rs: 500000</td>
+                <td class="cashSummarytd-right" >{{billingStore.getCash() | currency:'Rs: '}}</td>
             </tr>
             <tr>
                 <td class="cashSummarytd-left">Balance:</td>
-                <td class="cashSummarytd-right">10%</td>
+                <td class="cashSummarytd-right"> {{billingStore.getBalance() | currency:'Rs: '}}</td>
             </tr>
             <tr>
                 <td class="cashSummarytd-left">Profit </td>
-                <td class="cashSummarytd-right"> <span class="badge bg-info">Rs:200</span> </td>
+                <td class="cashSummarytd-right"> <span class="badge bg-info"> {{billingStore.getProfit() | currency:'Rs: '}}</span> </td>
             </tr>
              <tr>
                 <td class="cashSummarytd-left">Customer </td>
-                <td class="cashSummarytd-right"> Thusith Kumara </td>
+                <td class="cashSummarytd-right">  {{billingStore.getCustomerName() ?? ""}}  </td>
             </tr>
         </tbody>
     </table>

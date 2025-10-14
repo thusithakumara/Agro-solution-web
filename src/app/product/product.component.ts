@@ -58,6 +58,7 @@ inputNumber = "";
     stock_price: '',
     selling_price: '',
     product_code: '',
+    stockCount: '',
     org_code: '',
     mfd_date: '',
     exp_date: '',
@@ -116,6 +117,9 @@ inputNumber = "";
              this.alertService.ShowErrorMessage("expiry date must be larger !");
         } else if(this.product.mfd_date > today){
           this.alertService.ShowErrorMessage("Manufacture date cannot be furure");
+         } else if(this.product.stockCount < 1){
+          this.alertService.ShowErrorMessage("Please enter Item Count ");
+         
         } else{
          let colorCode =  this.getBackgroundColor(this.product.name, this.product.stock_price, this.product.selling_price);
          this.product.bg_color = colorCode;

@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <!-- Invoice Header -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Invoice</h2>
+    <p class="text-muted">Thank you for your purchase!</p>
+  </div>
+
+  <!-- Customer and Invoice Info -->
+  <div class="row mb-3">
+    <!-- Customer Details -->
+    <div class="col-md-4">
+      <h5>Customer Details</h5>
+      <table class="table table-sm table-bordered">
+        <tbody>
+          <tr>
+            <th style="width: 100px;">Name</th>
+            <td>{{ customerName }}</td>
+          </tr>
+          <tr>
+            <th>Phone</th>
+            <td>{{ customerPhone }}</td>
+          </tr>
+          <tr>
+            <th>Code</th>
+            <td>{{ customerAddress }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col-md-4 text-md-end"></div>
+    <!-- Invoice Info -->
+    <div class="col-md-4 ">
+      <h5>Invoice Info</h5>
+      <table class="table table-sm table-bordered">
+        <tbody>
+          <tr>
+            <th style="width: 130px;">Date</th>
+            <td>{{ today | date:'mediumDate' }}</td>
+          </tr>
+          <tr>
+            <th>Invoice No</th>
+            <td>INV-{{ invoiceNo }}</td>
+          </tr>
+          <tr>
+            <th>Payment Type</th>
+            <td>{{ paymentType }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Product Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th class="text-end">Qty</th>
+          <th class="text-end">Price</th>
+          <th class="text-end">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.name }}</td>
+          <td class="text-end">{{ item.qty }}</td>
+          <td class="text-end">{{ item.price | number:'1.2-2' }}</td>
+          <td class="text-end">{{ item.qty * item.price | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="4" class="text-end">Subtotal:</th>
+          <th class="text-end">{{ getSubTotal() | number:'1.2-2' }}</th>
+        </tr>
+        <tr>
+          <th colspan="4" class="text-end">Discount:</th>
+          <th class="text-end text-danger">-{{ discountAmount | number:'1.2-2' }}</th>
+        </tr>
+        <tr class="table-success">
+          <th colspan="4" class="text-end">Net Total:</th>
+          <th class="text-end">{{ getNetTotal() | number:'1.2-2' }}</th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+

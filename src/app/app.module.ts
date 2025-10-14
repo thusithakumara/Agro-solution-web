@@ -17,6 +17,7 @@ import { CartComponent } from './inventory/cart/cart.component';
 import { ProductListComponent } from './inventory/product-list/product-list.component';
 import { UtilityComponent } from './inventory/utility/utility.component';
 import { OrderSummaryComponent } from './inventory/order-summary/order-summary.component';
+import { InvoiceComponent } from './inventory/invoice/invoice.component';
 
 
 @NgModule({
@@ -32,7 +33,8 @@ import { OrderSummaryComponent } from './inventory/order-summary/order-summary.c
     CartComponent,
     ProductListComponent,
     UtilityComponent,
-    OrderSummaryComponent
+    OrderSummaryComponent,
+    InvoiceComponent
   ],
   imports: [
     BrowserModule,

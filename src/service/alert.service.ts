@@ -8,7 +8,16 @@ export class AlertService {
 
   ShowErrorMessage(msg:string){
       Swal.fire({
-      title: "Warning?",
+      title: "Warning",
+      text: msg,
+      icon: "info"
+    });
+  }
+
+
+  ShowInfoMessage( title:string,msg:string){
+      Swal.fire({
+      title: title,
       text: msg,
       icon: "info"
     });

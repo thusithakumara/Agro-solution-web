@@ -6,6 +6,7 @@ import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstra
 import { DataShareService } from '../../../service/data-share.service';
 import { AlertService } from '../../../service/alert.service';
 import { SavedProductStore } from '../../../Store/SavedProductStore';
+import { BillingStore } from '../../../Store/BillingStore ';
 @Component({
   selector: 'app-order-summary',
   standalone: false,
@@ -19,6 +20,7 @@ export class OrderSummaryComponent implements OnInit {
    constructor(public productstore: ProductStore ,
        public savedcartStore:SavedProductStore,
      private dataShareService:DataShareService ,
+     public billingStore : BillingStore,
       private alertService :AlertService) {}
 
 
@@ -39,6 +41,8 @@ export class OrderSummaryComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
        this.productstore.removeAll();
+       this.billingStore.setTotal(this.productstore.GetItemTotalAmount());
+       this.billingStore.reset();
       }
     });
   }

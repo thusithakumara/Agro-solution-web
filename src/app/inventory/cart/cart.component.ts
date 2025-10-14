@@ -5,6 +5,7 @@ import { ProductStore } from '../../../Store/ProductStore';
 import { DataShareService } from '../../../service/data-share.service';
 import { SavedproductModel, SavedProductStore } from '../../../Store/SavedProductStore';
 import { AlertService } from '../../../service/alert.service';
+import { BillingStore } from '../../../Store/BillingStore ';
 
 @Component({
   selector: 'app-cart',
@@ -16,6 +17,7 @@ export class CartComponent implements OnInit {
 
  
   constructor(public store: ProductStore, private dataShareService:DataShareService,
+    public billingStore : BillingStore,
      public savedcartStore:SavedProductStore,
       private alertService :AlertService) {}
 
@@ -29,94 +31,31 @@ export class CartComponent implements OnInit {
       }
     });
 
-    const products: ProductModel[] = [
-      {
-        id: 1,
-        name: 'Organic Fertilizer',
-        description: 'Eco-friendly organic fertilizer for crops',
-        status_: 'Available',
-        stock_price: 250,
-        selling_price: 350,
-        product_code: 'PRD001',
-        org_code: 'ORG1001',
-        mfd_date: '2025-01-15',
-        exp_date: '2026-01-15',
-        unit_description: '1 kg pack',
-        is_loose_product: 1,
-        category_category_id: 'CAT001',
-        purches_purches_id: 'PUR001',
-        purches_purches_Name: 'GreenFarm Supplies',
-        bg_color: '#d4f8d4',
-        qty: 1,
-        total: 350, // we won't manually use this anymore
-        stockCount: 5
-      },
-      {
-        id: 2,
-        name: 'Paddy Seeds',
-        description: 'High-yield paddy seed variety',
-        status_: 'Available',
-        stock_price: 100,
-        selling_price: 150,
-        product_code: 'PRD002',
-        org_code: 'ORG1002',
-        mfd_date: '2025-03-10',
-        exp_date: '2026-03-10',
-        unit_description: '500 g pack',
-        is_loose_product: 1,
-        category_category_id: 'CAT002',
-        purches_purches_id: 'PUR002',
-        purches_purches_Name: 'Agro World',
-        bg_color: '#fffacd',
-        qty: 1,
-        total: 150,
-        stockCount: 10
-      },
-       {
-        id: 3,
-        name: 'Paddy Seeds',
-        description: 'High-yield paddy seed variety',
-        status_: 'Available',
-        stock_price: 100,
-        selling_price: 150,
-        product_code: 'PRD002',
-        org_code: 'ORG1002',
-        mfd_date: '2025-03-10',
-        exp_date: '2026-03-10',
-        unit_description: '500 g pack',
-        is_loose_product: 1,
-        category_category_id: 'CAT002',
-        purches_purches_id: 'PUR002',
-        purches_purches_Name: 'Agro World',
-        bg_color: '#fffacd',
-        qty: 1,
-        total: 150,
-        stockCount: 10
-      },
-       {
-        id: 4,
-        name: 'Paddy Seeds',
-        description: 'High-yield paddy seed variety',
-        status_: 'Available',
-        stock_price: 100,
-        selling_price: 150,
-        product_code: 'PRD002',
-        org_code: 'ORG1002',
-        mfd_date: '2025-03-10',
-        exp_date: '2026-03-10',
-        unit_description: '500 g pack',
-        is_loose_product: 1,
-        category_category_id: 'CAT002',
-        purches_purches_id: 'PUR002',
-        purches_purches_Name: 'Agro World',
-        bg_color: '#fffacd',
-        qty: 1,
-        total: 150,
-        stockCount: 10
-      }
-    ];
+    // const products: ProductModel[] = [
+    //   {
+    //     id: 1,
+    //     name: 'Organic Fertilizer',
+    //     description: 'Eco-friendly organic fertilizer for crops',
+    //     status_: 'Available',
+    //     stock_price: 250,
+    //     selling_price: 350,
+    //     product_code: 'PRD001',
+    //     org_code: 'ORG1001',
+    //     mfd_date: '2025-01-15',
+    //     exp_date: '2026-01-15',
+    //     unit_description: '1 kg pack',
+    //     is_loose_product: 1,
+    //     category_category_id: 'CAT001',
+    //     purches_purches_id: 'PUR001',
+    //     purches_purches_Name: 'GreenFarm Supplies',
+    //     bg_color: '#d4f8d4',
+    //     qty: 1,
+    //     total: 350,
+    //     stockCount: 5
+    //   }]
 
-    this.store.addAll(products);
+    // this.store.addAll(products);
+    // this.billingStore.setTotal(this.store.GetItemTotalAmount());
   }
 
  
@@ -125,6 +64,7 @@ export class CartComponent implements OnInit {
       item.qty++;
       item.total = item.selling_price * item.qty;
       this.store.update(item);
+      this.billingStore.setTotal(this.store.GetItemTotalAmount());
     }
   }
 
@@ -133,6 +73,7 @@ export class CartComponent implements OnInit {
       item.qty--;
       item.total = item.selling_price * item.qty;
       this.store.update(item);
+      this.billingStore.setTotal(this.store.GetItemTotalAmount());
     }
   }
 
@@ -148,6 +89,7 @@ export class CartComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
        this.store.removeOne(item.id);
+       this.billingStore.setTotal(this.store.GetItemTotalAmount());
       }
     });
   }

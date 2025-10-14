@@ -8,8 +8,12 @@ import { Observable } from 'rxjs';
 export class ApiService {
 
   apiUrl = "https://localhost:7187/";
+  token= "";
 
-  constructor(private http: HttpClient) {}
+
+  constructor(private http: HttpClient) {
+      this.token = localStorage.getItem("USER_DATA_TOKEN") ?? "";
+  }
 
   createRecord(urlPrefix: string, data: any): Observable<any> {
     const finalUrl = `${this.apiUrl}${urlPrefix}`;
@@ -36,7 +40,7 @@ export class ApiService {
   }
 
 
- CreatePosrRequestUnAuthorized(urlPrefix: string, data: any): Observable<any> {
+ CreatePostRequestUnAuthorized(urlPrefix: string, data: any): Observable<any> {
     const finalUrl = `${this.apiUrl}${urlPrefix}`;
     return this.http.post<any>(finalUrl, data, {
       headers: { 'Content-Type': 'application/json' }

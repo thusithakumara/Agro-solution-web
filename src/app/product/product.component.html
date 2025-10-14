@@ -118,22 +118,32 @@
     </div>
 
     
-     <div class="mb-3" style="text-align: left;">
-       <label for="description" class="form-label">Stock <span class="text-danger"> *</span> </label>
-      
-        <input
-			id="typeahead-template"
-			type="text"
-			class="form-control col"
-			[(ngModel)]="selectedStock"
-			[ngbTypeahead]="searchStock"
-      [resultFormatter]="stockFormatter"
-			[inputFormatter]="stockFormatter" name="purches_purches_id"
-      [editable]="false"
-      required
-		/>
+    <div class="row">
+        <div class="col-md-6">
+                 <div class="mb-3" style="text-align: left;">
+                  <label for="description" class="form-label">Stock <span class="text-danger"> *</span> </label>
+                      <input
+                    id="typeahead-template"
+                    type="text"
+                    class="form-control col"
+                    [(ngModel)]="selectedStock"
+                    [ngbTypeahead]="searchStock"
+                    [resultFormatter]="stockFormatter"
+                    [inputFormatter]="stockFormatter" name="purches_purches_id"
+                    [editable]="false"
+                    required
+                  />
 
+                </div>
+        </div>
+         <div class="col-md-6">
+              <div class="mb-3" style="text-align: left;">
+                  <label for="description" class="form-label"> Item count <span class="text-danger"> *</span> </label>
+                  <input type="number" class="form-control" name="itemCount" [(ngModel)]="product.stockCount" min="1" />
+              </div>
+        </div>
     </div>
+
   
 
     <div class="mb-3">
