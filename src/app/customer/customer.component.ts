@@ -11,6 +11,7 @@ import { ApiService } from '../../service/api.service';
   code: string;
   description: string;
   nic: string;
+  village:string;
 }
 
 
@@ -31,11 +32,13 @@ export class CustomerComponent implements OnInit, OnDestroy {
     phone: '',
     code: '',
     description: '',
-    nic: ''
+    nic: '',
+    village:''
   };
    submitted = false;
    private modalService = inject(NgbModal);
    @ViewChild('customerModel') myModal!: TemplateRef<any>;
+   villageArray : any = null;
 
   ngOnInit(): void {
     this.getCustomerCount();
@@ -53,26 +56,69 @@ export class CustomerComponent implements OnInit, OnDestroy {
   this.dataShareSub =  this.dataShareService.currentData.subscribe(response =>{
       if(response != null){
         if(response.key === "OPEN_NEW_CUSTOMER_MODEL"){
+          this.getAllVillages();
           this.modalService.open(this.myModal, { centered: true });
         }
       }
     });
   }
 
-    onSubmit(form: NgForm) {
+  onSubmit(form: NgForm) {
     this.submitted = true;
     if (form.valid) {
-      console.log('Form value', this.model);
-      // do something with the model (send to API, etc.)
-      alert('Form submitted successfully!');
-      // optionally reset:
-      // form.resetForm();
+      alert(this.model.code)
+      if(this.model.code.trim()  == "" ){
+        this.alertService.ShowErrorMessage("Enter Customer Code");
+      } else{
+        this.CreateCustomer();
+      }
+
     } else {
-      // mark all controls as touched to show validation errors
+
       Object.values(form.controls).forEach(ctrl => ctrl.markAsTouched());
     }
   }
   
+
+  CreateCustomer(){
+
+      let customer =  {
+      "customer_id": 0,
+      "name": this.model.name,
+      "village": this.model.village,
+      "phone": this.model.phone,
+      "code": this.model.code,
+      "description":this.model.description,
+      "status_": "ACTIVE",
+      "nic": this.model.nic
+    }
+
+  
+      this.alertService.showWaitMessage("Please wait");
+      this.apiService.createRecord("customer/create", customer ).subscribe({
+      next: (response) => {
+        this.alertService.closeWaitMessage();
+        this.alertService.ShowSuccessMessage("Customer record created Successfully");
+         this.getCustomerCount();
+         this.onFormReset();
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+  }
+
+
+  onFormReset(){
+    this.submitted = false;
+    this.model.name = "";
+    this.model.description = "";
+    this.model.nic = "";
+    this.model.phone = "";
+    
+  }
   onReset(form: NgForm) {
     form.resetForm();
     this.submitted = false;
@@ -86,6 +132,17 @@ export class CustomerComponent implements OnInit, OnDestroy {
   }
 }
 
+  validateNic(event: any) {
+  const charCode =  event.keyCode;
+
+
+  if (charCode < 48 || charCode > 57) {
+    if(this.model.nic.length != 10){
+      event.preventDefault();
+    }
+  }
+
+}
 
 
   
@@ -94,9 +151,8 @@ export class CustomerComponent implements OnInit, OnDestroy {
       this.apiService.getRecord("customer/count" ).subscribe({
       next: (response) => {
       if(response != null){
-        this.model.code = response + 1;
+        this.model.code = response + 1 + "";
       }
-       console.log(response)
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
@@ -105,6 +161,27 @@ export class CustomerComponent implements OnInit, OnDestroy {
       }
     });
   }
+
+
+   getAllVillages(){
+      if(this.villageArray !== null){
+        return;
+      }
+      this.alertService.showWaitMessage("Please wait");
+      this.apiService.getRecord("common/village" ).subscribe({
+      next: (response) => {
+        this.villageArray = response;
+        this.alertService.closeWaitMessage();
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+  }
+
+
 
 
 }

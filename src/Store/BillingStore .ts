@@ -9,7 +9,7 @@ export class BillingStore {
   discountAmount = signal<number | null>(null);
   customerId = signal<number | null>(null);
   customerName = signal<string | null>(null);
-  cash = signal<number | null>(null);
+  cash = signal<number >(0);
   totalAmount = signal<number>(0);
   profit = computed(() => {
     const total = this.totalAmount();
@@ -66,11 +66,16 @@ export class BillingStore {
   }
 
   getTotal(){
-    return this.totalAmount;
+    return this.totalAmount();
   }
   getCash(){
     return this.cash();
   }
+
+  getDiscountId(){
+    return this.discountId();
+  }
+
 
   getBalance(){
     return this.balance();
@@ -98,7 +103,9 @@ export class BillingStore {
 
     getCustomerName(): any {
       return this.customerName()
-
+  }
+     getCustomerId(): any {
+      return this.customerId()
   }
 
   //  Reset all values
@@ -107,6 +114,6 @@ export class BillingStore {
     this.discountAmount.set(null);
     this.customerId.set(null);
     this.customerName.set(null);
-    this.cash.set(null);
+    this.cash.set(0);
   }
 }

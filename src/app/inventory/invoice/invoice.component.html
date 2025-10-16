@@ -9,29 +9,19 @@
   <div class="row mb-3">
     <!-- Customer Details -->
     <div class="col-md-4">
-      <h5>Customer Details</h5>
-      <table class="table table-sm table-bordered">
-        <tbody>
-          <tr>
-            <th style="width: 100px;">Name</th>
-            <td>{{ customerName }}</td>
-          </tr>
-          <tr>
-            <th>Phone</th>
-            <td>{{ customerPhone }}</td>
-          </tr>
-          <tr>
-            <th>Code</th>
-            <td>{{ customerAddress }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="col-md-12">
+
+      
+      <button (click)="goBack()" class="btn btn-secondary" >Back</button>
+      <button type="button" *ngIf="invoiceStatus == 1" (click)="onSubmit()" style="margin-left: 10px;" class="btn btn-success"> Submit</button>
+  
+    </div>
     </div>
 
     <div class="col-md-4 text-md-end"></div>
     <!-- Invoice Info -->
     <div class="col-md-4 ">
-      <h5>Invoice Info</h5>
+      
       <table class="table table-sm table-bordered">
         <tbody>
           <tr>
@@ -40,11 +30,11 @@
           </tr>
           <tr>
             <th>Invoice No</th>
-            <td>INV-{{ invoiceNo }}</td>
+            <td>{{ invoiceNo }}</td>
           </tr>
           <tr>
-            <th>Payment Type</th>
-            <td>{{ paymentType }}</td>
+            <th>Customer</th>
+            <td>{{ billingStore.getCustomerName() }}</td>
           </tr>
         </tbody>
       </table>
@@ -64,27 +54,37 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of items; let i = index">
+        <tr *ngFor="let item of store.getAll(); let i = index">
           <td>{{ i + 1 }}</td>
           <td>{{ item.name }}</td>
           <td class="text-end">{{ item.qty }}</td>
-          <td class="text-end">{{ item.price | number:'1.2-2' }}</td>
-          <td class="text-end">{{ item.qty * item.price | number:'1.2-2' }}</td>
+          <td class="text-end">{{ item.selling_price | currency: 'Rs:' }}</td>
+          <td class="text-end">{{ item.total | currency:'Rs:' }}</td>
         </tr>
       </tbody>
       <tfoot>
+         <tr class="table-success">
+          <th colspan="4" class="text-end">Cash:</th>
+          <th class="text-end">{{ billingStore.getCash() | currency:'Rs:' }}</th>
+        </tr>
+        
         <tr>
           <th colspan="4" class="text-end">Subtotal:</th>
-          <th class="text-end">{{ getSubTotal() | number:'1.2-2' }}</th>
+          <th class="text-end">{{  billingStore.getTotal()| currency:'Rs:' }}</th>
         </tr>
         <tr>
           <th colspan="4" class="text-end">Discount:</th>
-          <th class="text-end text-danger">-{{ discountAmount | number:'1.2-2' }}</th>
+          <th class="text-end text-danger">-{{ billingStore.getDiscountAmount() | currency:'Rs:' }}</th>
         </tr>
         <tr class="table-success">
           <th colspan="4" class="text-end">Net Total:</th>
-          <th class="text-end">{{ getNetTotal() | number:'1.2-2' }}</th>
+          <th class="text-end">{{ billingStore.getNetTotal() | currency:'Rs:' }}</th>
         </tr>
+         <tr class="table-success">
+          <th colspan="4" class="text-end">Balance:</th>
+          <th class="text-end">{{ billingStore.getBalance() | currency:'Rs:' }}</th>
+        </tr>
+
       </tfoot>
     </table>
   </div>

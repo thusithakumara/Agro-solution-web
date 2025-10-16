@@ -8,6 +8,8 @@ import { Router } from '@angular/router';
 import { ProductStore } from '../../../Store/ProductStore';
 import Swal from 'sweetalert2';
 
+
+
 @Component({
   selector: 'app-utility',
   standalone: false,
@@ -25,13 +27,18 @@ export class UtilityComponent implements OnInit {
   cashAmount = "";
   productCode = "";
 
-  constructor(private alertService: AlertService , private apiService: ApiService ,public cartStore: ProductStore,  public billingStore : BillingStore, private router:Router ){
+  constructor(private alertService: AlertService , private apiService: ApiService ,public cartStore: ProductStore, 
+   
+     public billingStore : BillingStore, private router:Router ){
 
   }
 
   ngOnInit(): void {
    
   }
+
+
+ 
 
   openDiscountModel(content: TemplateRef<any>) {
     this.discountArray = [];
@@ -166,7 +173,7 @@ export class UtilityComponent implements OnInit {
   }
 
   openInvoice(){
-    this.router.navigate(["invoice"])
+    this.router.navigate(["invoice",0]);
   }
 
   addProduct(){
@@ -257,5 +264,28 @@ export class UtilityComponent implements OnInit {
         this.billingStore.setCash(Number(result))
     }
   }
+
+
+
+  validatePayment(){
+      if(this.cartStore.getAll().length == 0){
+         this.alertService.ShowErrorMessage("Please select product");
+         return;
+      }
+
+    if(this.billingStore.getCustomerId() == null){
+      this.alertService.ShowErrorMessage("Please select customer");
+    } else if (this.billingStore.getCash() === null){
+       this.alertService.ShowErrorMessage("Please enter cash amount");
+    } else if(this.billingStore.getCash()  < this.billingStore.getNetTotal()){
+      this.alertService.ShowErrorMessage("Cash amount not sufficient");
+    } else {
+       this.router.navigate(["invoice",1]);
+    }
+  }
+
+
+
+
 
 }

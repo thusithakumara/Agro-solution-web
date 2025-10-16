@@ -13,7 +13,7 @@ const routes: Routes = [
   //{ path: '', redirectTo: 'login', pathMatch: 'full' }, // default route
   { path: 'login', component: LoginComponent },
   { path: '', component: LoginComponent },
-  { path: 'invoice', component: InvoiceComponent },
+  { path: 'invoice/:id', component: InvoiceComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'category', component: CategoryComponent },
   { path: 'product', component: ProductComponent },
