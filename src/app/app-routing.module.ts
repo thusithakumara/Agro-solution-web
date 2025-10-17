@@ -8,12 +8,14 @@ import { ProductComponent } from './product/product.component';
 import { SupplierComponent } from './supplier/supplier.component';
 import { StockComponent } from './stock/stock.component';
 import { InvoiceComponent } from './inventory/invoice/invoice.component';
+import { AllInvoiceComponent } from './all-invoice/all-invoice.component';
 
 const routes: Routes = [
   //{ path: '', redirectTo: 'login', pathMatch: 'full' }, // default route
   { path: 'login', component: LoginComponent },
   { path: '', component: LoginComponent },
   { path: 'invoice/:id', component: InvoiceComponent },
+  { path: 'allinvoices', component: AllInvoiceComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'category', component: CategoryComponent },
   { path: 'product', component: ProductComponent },
