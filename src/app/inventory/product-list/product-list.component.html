@@ -11,11 +11,22 @@
         </div>
 
 
-         <div class="col-md-12" style="background-color: #ccc;;margin-top: 0px !important;">
-          <button type="button" class="btn btn-success" style="border-radius: 0;height:45px;width:100px;">Product</button>
-          <button type="button" class="btn btn-success" style="border-radius: 0;height:45px;width:100px;margin-left: 2px;"> Customer</button>
+         <div class="col-md-12" style="background-color: #ccc;margin-top: 0px !important;">
+          <div class="col-md-7" style="float: left;background-color: #ccc;">
+          <button type="button" (click)="GetAllProduct()" class="btn btn-success" style="border-radius: 0;height:45px;width:130px;">All Product</button>
           <button type="button" (click)="OnOpenCustomerRegistration()" class="btn btn-success" style="border-radius: 0;height:45px;width:100px;margin-left: 2px;"> Register </button>
           <button type="button" class="btn btn-success" style="border-radius: 0;height:45px;width:150px;margin-left: 2px;"> Advance search </button>
+          </div>
+          
+           <div class="col-md-5" style="float: left;background-color:#ccc;height:45px;">
+              <div class="input-group" style="margin-top: 3px;">
+              <input type="text" class="form-control" (keyup)="FilterProducts()" name="localSearch" [(ngModel)]="localSearchText" placeholder="Search">
+              <div class="input-group-append">
+                  <button class="btn btn-danger" (click)="onResetLocalSearch()" style="width: 60px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> </button>
+              </div>
+            </div>
+          </div> 
+       
         </div>
 
 

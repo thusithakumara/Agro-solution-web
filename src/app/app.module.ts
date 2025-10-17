@@ -19,6 +19,7 @@ import { UtilityComponent } from './inventory/utility/utility.component';
 import { OrderSummaryComponent } from './inventory/order-summary/order-summary.component';
 import { InvoiceComponent } from './inventory/invoice/invoice.component';
 import { CustomerComponent } from './customer/customer.component';
+import { AllInvoiceComponent } from './all-invoice/all-invoice.component';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import { CustomerComponent } from './customer/customer.component';
     UtilityComponent,
     OrderSummaryComponent,
     InvoiceComponent,
-    CustomerComponent
+    CustomerComponent,
+    AllInvoiceComponent
   ],
   imports: [
     BrowserModule,

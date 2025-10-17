@@ -1,0 +1,79 @@
+<app-navbar></app-navbar>
+<h1 style="color: green;margin-left: 30px;">Invoice</h1>
+
+<div class="row" style="padding-left: 30px;">
+  
+    <div class="col-sm-2">
+        <label>Start Date</label>
+        <input type="date" class="form-control" [(ngModel)]="startOn" name="startOn">
+    </div>
+    <div class="col-sm-2">
+        <label>End Date</label>
+        <input type="date" class="form-control" [(ngModel)]="endOn" name="endOn">
+    </div>
+
+    <div class="col-sm-2">
+        <label>Filter Type</label>
+        <select class="form-control" [(ngModel)]="filterType" name="filterType">
+            <option value="all">All</option>
+            <option value="my">My invoice</option>
+        </select>
+    </div>
+    <div class="col-sm-2">
+        <button class="btn btn-success" (click)="searchInvoice()" style="border-radius: 0;margin-top: 23px;width:100px;">Search</button>
+    </div>
+    <div class="col-sm-3" style="padding-right: 30px;">
+            <div class="input-group" style="padding-top: 20px;">
+                <input type="text" class="form-control" placeholder="Invoice Number" [(ngModel)]="invoiceNumber" name="invoiceNumber">
+                <div class="input-group-append">
+                  <button class="btn btn-success" (click)="SearchInvoiceByNumber()">Search</button>
+                </div>
+            </div>
+    </div>
+</div>
+
+<div class="row" style="padding-left: 30px;padding-right: 30px;margin-top: 5px;">
+    <div class="col-sm-12">
+        
+        <span class="badge bg-primary indicator1"> Paid: {{paidInvoices}} </span>
+        <span class="badge bg-secondary indicator1">Calcelled: {{cancelledInvoices}}</span>
+        <span class="badge bg-success indicator1">Paid Total {{paidInvoiceTotal | currency:'Rs: '}}</span>
+        <span class="badge bg-danger indicator1">Cancelled Total {{cancelledInvoiceTotal | currency:'Rs:'}}</span>
+     
+
+        <table class="table table-bordered" style="margin-top: 5px;">
+        <thead class="table-success">
+            <tr>
+            <th scope="col">Number</th>
+            <th scope="col">Date</th>
+            <th scope="col">Total</th>
+            <th scope="col">Discount</th>
+            <th scope="col">Status</th>
+            <th scope="col">Customer</th>
+            <th scope="col">User</th>
+            <th> Action </th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of invoiceMasterArray">
+            <td> {{item.invoiceNumber}} </td>
+            <td> {{item.date_ | date:'yyy-MM-dd'}} </td>
+            <td> {{item.total | currency:'Rs: '}} </td>
+            <td> {{item.discount | currency:'Rs: '}} </td>
+            <td> 
+                 <span *ngIf="item.status_ === 'PAID'" class="badge bg-success">  PAID </span>
+                 <span *ngIf="item.status_ === 'CANCELLED'" class="badge bg-secondary">  CANCELLED </span>
+            </td>
+            <td> {{item.customerName}} </td>
+            <td> {{item.userName}} </td>
+            <td>
+                <button class="btn btn-success"> More </button> &nbsp;
+                <button class="btn btn-danger"> Cancel </button>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    </div>
+</div>

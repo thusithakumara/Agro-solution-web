@@ -19,10 +19,11 @@ export class ProductListComponent implements OnInit {
  limit = signal<number>(20);
  to = computed(() => this.from() + this.limit());
  productMasterArray:any = [];
+ productArrayDublicate:any = [];
  searchkeyword= "";
  viewMoreItem:any = {};
   private modalService = inject(NgbModal);
-
+ localSearchText = "";
   
   ngOnInit(): void {
    this.loadAllProduct();
@@ -43,8 +44,9 @@ export class ProductListComponent implements OnInit {
       this.apiService.getRecord("product/all/" + this.from() + "/" + this.limit() + "/ACTIVE").subscribe({
       next: (response) => {
        this.productMasterArray = response;
+       this.productArrayDublicate = [...response];
        this.alertService.closeWaitMessage();
-       console.log(response)
+      
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
@@ -53,6 +55,24 @@ export class ProductListComponent implements OnInit {
       }
     });
   }
+
+  GetAllProduct(){
+     this.alertService.showWaitMessage("Please wait...");
+      this.apiService.getRecord("product/all/0/100000000/ACTIVE").subscribe({
+      next: (response) => {
+       this.productMasterArray = response;
+       this.alertService.closeWaitMessage();
+        this.productArrayDublicate = [...response];
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+  }
+
+
 
 
   addToCart(item:any){
@@ -88,7 +108,7 @@ export class ProductListComponent implements OnInit {
       next: (response) => {
        this.productMasterArray = response;
        this.alertService.closeWaitMessage();
-       console.log(response)
+       this.productArrayDublicate = [...response];
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
@@ -124,6 +144,20 @@ export class ProductListComponent implements OnInit {
   this.dataShareService.setData(data);
  }
  
+ onResetLocalSearch(){
+  this.localSearchText = "";
+  this.FilterProducts();
+ }
+
+ FilterProducts(){
+      this.productMasterArray = this.productArrayDublicate.filter((c: { name: string; selling_price: number; org_code:string }) =>
+      c.name.toLowerCase().includes(this.localSearchText) ||
+      c.selling_price.toString().includes(this.localSearchText) ||
+      c.org_code.toLowerCase().includes(this.localSearchText)
+    );
+ }
+
+
 }
 
 
