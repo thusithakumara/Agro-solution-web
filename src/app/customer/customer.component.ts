@@ -1,11 +1,13 @@
 import { Component, inject, OnDestroy, OnInit, ResourceStatus, TemplateRef, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { DataShareService } from '../../service/data-share.service';
-import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalDismissReasons, NgbDatepickerModule, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 import { AlertService } from '../../service/alert.service';
 import { ApiService } from '../../service/api.service';
+import { BillingStore } from '../../Store/BillingStore ';
  interface FormCustomerModel {
+  id:number;
   name: string;
   phone: string;
   code: string;
@@ -26,8 +28,9 @@ import { ApiService } from '../../service/api.service';
 export class CustomerComponent implements OnInit, OnDestroy {
 
   dataShareSub!: Subscription;
-
+   saveAndAddcustomerModel: any = null;;
   model:FormCustomerModel = {
+    id:0,
     name: '',
     phone: '',
     code: '',
@@ -38,8 +41,9 @@ export class CustomerComponent implements OnInit, OnDestroy {
    submitted = false;
    private modalService = inject(NgbModal);
    @ViewChild('customerModel') myModal!: TemplateRef<any>;
+   @ViewChild('customerAddModel') saveAndAddModal!: TemplateRef<any>;
    villageArray : any = null;
-
+aa:any 
   ngOnInit(): void {
     this.getCustomerCount();
   }
@@ -52,12 +56,17 @@ export class CustomerComponent implements OnInit, OnDestroy {
 
 
 
-  constructor(private dataShareService:DataShareService , private apiService: ApiService, private alertService:AlertService ){
+  constructor(private dataShareService:DataShareService , private apiService: ApiService,  public billingStore : BillingStore, private alertService:AlertService ){
   this.dataShareSub =  this.dataShareService.currentData.subscribe(response =>{
       if(response != null){
         if(response.key === "OPEN_NEW_CUSTOMER_MODEL"){
           this.getAllVillages();
           this.modalService.open(this.myModal, { centered: true });
+        }
+         if(response.key === "OPEN_CUSTOMER_ADD_SAVE_MODEL"){
+         
+          this.getAllVillages();
+         this.saveAndAddcustomerModel =  this.modalService.open(this.saveAndAddModal, { centered: true });
         }
       }
     });
@@ -66,7 +75,6 @@ export class CustomerComponent implements OnInit, OnDestroy {
   onSubmit(form: NgForm) {
     this.submitted = true;
     if (form.valid) {
-      alert(this.model.code)
       if(this.model.code.trim()  == "" ){
         this.alertService.ShowErrorMessage("Enter Customer Code");
       } else{
@@ -79,6 +87,60 @@ export class CustomerComponent implements OnInit, OnDestroy {
     }
   }
   
+
+
+    onSubmitAndAdd(form: NgForm) {
+    this.submitted = true;
+    if (form.valid) {
+      if(this.model.code.trim()  == "" ){
+        this.alertService.ShowErrorMessage("Enter Customer Code");
+      } else{
+       
+        this.CreateAndAddCustomer();
+
+      }
+
+    } else {
+
+      Object.values(form.controls).forEach(ctrl => ctrl.markAsTouched());
+    }
+  }
+
+    CreateAndAddCustomer(){
+
+      let customer =  {
+      "customer_id": 0,
+      "name": this.model.name,
+      "village": this.model.village,
+      "phone": this.model.phone,
+      "code": this.model.code,
+      "description":this.model.description,
+      "status_": "ACTIVE",
+      "nic": this.model.nic
+    }
+
+  
+      this.alertService.showWaitMessage("Please wait");
+      this.apiService.createRecord("customer/create", customer ).subscribe({
+      next: (response) => {
+        this.alertService.closeWaitMessage();
+      
+          let customerId = response.customer_id;
+          let customerName = response.name;
+          this.billingStore.setCustomer(customerId,customerName);
+         this.getCustomerCount();
+        this.saveAndAddcustomerModel.close()
+        this.modalService
+      },
+      error: (err) => {
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+  }
+
+
 
   CreateCustomer(){
 
@@ -119,9 +181,11 @@ export class CustomerComponent implements OnInit, OnDestroy {
     this.model.phone = "";
     
   }
+
   onReset(form: NgForm) {
     form.resetForm();
     this.submitted = false;
+    this.getCustomerCount();
   }
 
 
@@ -181,6 +245,63 @@ export class CustomerComponent implements OnInit, OnDestroy {
     });
   }
 
+  searchCustomer(){
+
+     this.alertService.showWaitMessage("Please wait");
+      this.apiService.getRecord("customer/phone/" + this.model.phone ).subscribe({
+      next: (response) => {
+       if(response !== null ){
+        this.SetCustomerModel(response);
+        this.alertService.closeWaitMessage();
+       } else{
+        this.ReSetCustomerModel();
+        this.getCustomerCount();
+        this.alertService.closeWaitMessage();
+       }
+        console.log(response);
+      },
+      error: (err) => {
+        this.ReSetCustomerModel();
+        this.alertService.closeWaitMessage();
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error in loadAllProduct:', err);
+      }
+    });
+
+  }
+
+isCustomerFound:boolean = false;
+  private SetCustomerModel(item:any){
+    if(item !== null){
+      this.model.code = item.code;
+      this.model.nic = item.nic;
+      this.model.phone = item.phone;
+      this.model.name = item.name;
+      this.model.village = item.village;
+      this.model.id = item.customer_id;
+      this.isCustomerFound = true;
+    }
+  }
+
+    private ReSetCustomerModel(){
+    
+      this.model.code = '';
+      this.model.nic = '';
+     // this.model.phone = '';
+      this.model.name = '';
+      this.model.village = '';
+      this.model.id = 0;
+      this.isCustomerFound = false;
+    
+  }
+
+
+    AddCustomerToBill(){
+      let customerId = this.model.id;
+     let customerName = this.model.name;
+     this.billingStore.setCustomer(customerId,customerName);
+     this.ReSetCustomerModel();
+    }
 
 
 

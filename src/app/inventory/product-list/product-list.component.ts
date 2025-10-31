@@ -139,9 +139,14 @@ export class ProductListComponent implements OnInit {
  }
 
 
- OnOpenCustomerRegistration(){
-  let data = {key:"OPEN_NEW_CUSTOMER_MODEL"  }
-  this.dataShareService.setData(data);
+ OnOpenCustomerRegistration(prefix:number){
+  if(prefix == 1){
+    let data = {key:"OPEN_NEW_CUSTOMER_MODEL"  }
+    this.dataShareService.setData(data);
+  } else{
+      let data = {key:"OPEN_CUSTOMER_ADD_SAVE_MODEL"  }
+    this.dataShareService.setData(data);
+  }
  }
  
  onResetLocalSearch(){

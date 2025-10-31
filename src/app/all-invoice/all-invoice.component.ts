@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject,computed, OnInit, Signal } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService } from '../../service/alert.service';
 import { ApiService } from '../../service/api.service';
 import { DataShareService } from '../../service/data-share.service';
 import { UtilityService } from '../../service/UtilityService';
+import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-all-invoice',
@@ -13,16 +14,20 @@ import { UtilityService } from '../../service/UtilityService';
 })
 export class AllInvoiceComponent implements OnInit {
 
-    startOn:any = "";
-    endOn:any = "";
+    startOn:any = "2025-10-15";
+    endOn:any = "2025-10-30";
     filterType = "all";
     userid = 0;
     invoiceMasterArray:any = [];
     invoiceNumber = "";
-    paidInvoices = 0;
-    cancelledInvoices = 0;
-    paidInvoiceTotal = 0;
-    cancelledInvoiceTotal = 0;
+   paidInvoices =0;
+   cancelledInvoices = 0;
+   paidInvoiceTotal = 0;
+   cancelledInvoiceTotal = 0;
+   discountAmount = 0;
+   invoiceDetailsArray:any = []
+ private modalService = inject(NgbModal);
+  closeResult: any;
 
    constructor( private dataShareService:DataShareService,
     private router:Router,
@@ -38,6 +43,60 @@ export class AllInvoiceComponent implements OnInit {
 
   }
 
+
+
+   async cancelConfirmation(item:any){
+
+    let reason = await this.alertService.GetConfirmAlertWithReason("Enter Cancelling Reason");
+    if(reason !== null){
+        let id = item.invoiceId;
+       let isConfirm = await this.alertService.ShowTypingConfirmAlert();
+       if(isConfirm){
+        console.log(item);
+        //item.status_ ="CANCELLED"
+        this.cancelInvoice(reason ,id);
+       } else{
+        this.alertService.ShowErrorMessage("Incorrect Answer");
+       }
+    }
+
+
+ 
+  
+      // let Swal:any =  this.alertService.getSwal();
+      // const { value: text } = await Swal.fire({
+      // input: "textarea",
+      // inputLabel: "Type calcelling reason",
+      // inputPlaceholder: "Type your message here...",
+      // inputAttributes: {
+      //   "aria-label": "Type your message here"
+      // },
+      //  showCancelButton: true
+      // });
+      // if (text) {
+       
+      // }
+    }
+
+
+
+    cancelInvoice( reason:string, id:number){
+
+      let endPoint = "api/invoice/cancel/" + id + "/" + reason;
+      console.log(endPoint)
+        this.alertService.showWaitMessage("Please wait...");
+    this.apiService.getRecord(endPoint).subscribe({
+      next: (response) => {
+        this.alertService.closeWaitMessage();
+        this.alertService.ShowSuccessMessage("Invoice cancelled successfully");
+      },
+      error: (err) => {
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error searchInvoice:', err);
+      }
+    });
+
+    }
 
 
     searchInvoice(){
@@ -106,6 +165,7 @@ export class AllInvoiceComponent implements OnInit {
     this.cancelledInvoices = 0;
     this.paidInvoiceTotal = 0;
     this.paidInvoices = 0;
+   this.discountAmount = 0;
 
     for (let i = 0; i < this.invoiceMasterArray.length; i++) {
       
@@ -113,7 +173,7 @@ export class AllInvoiceComponent implements OnInit {
         if(item.status_ === "PAID" ){
           this.paidInvoices++;
           this.paidInvoiceTotal = this.paidInvoiceTotal + item.total;
-        
+          this.discountAmount = this.discountAmount + item.discount;
         }
          if(item.status_ === "CANCELLED" ){
           this.cancelledInvoices++;
@@ -124,4 +184,41 @@ export class AllInvoiceComponent implements OnInit {
 
   }
 
+
+
+ async showStatusReason(item:any){
+    let text = item.statusRason;
+    let data = await this.alertService.ShowAlertWithTextArea(item.statusRason, "Status Reason");
+   
+  }
+
+  openMoreDetails(item:any,model_:any){
+   
+    let endPoint = "api/sales/invoice/" + item.invoiceId;
+     this.alertService.showWaitMessage("Please wait...");
+     this.invoiceDetailsArray = [];
+    this.apiService.getRecord(endPoint).subscribe({
+      next: (response) => {
+       this.invoiceDetailsArray = response;
+       this.modalService.open(model_, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+       this.alertService.closeWaitMessage();
+      },
+      error: (err) => {
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error searchInvoice:', err);
+      }
+    });
+  }
+
+
+
+  open(content: any) {
+		this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+	}
+  getDismissReason(reason: any) {
+    throw new Error('Method not implemented.');
+  }
+
 }
+
+

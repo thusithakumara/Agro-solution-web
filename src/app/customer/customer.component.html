@@ -1,4 +1,4 @@
- <!-- cart model -->
+ <!-- customer  model -->
  <ng-template #customerModel let-modal>
    <div class="modal-header">
      <h4 class="modal-title" id="modal-basic-title">Customer Details</h4>
@@ -122,6 +122,134 @@
     <div style="text-align: right;padding-right: 20px;">
       <button type="button" class="btn btn-secondary" (click)="onReset(userForm)" style="margin-left:0.5rem;">Reset</button> &nbsp;
       <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">Submit</button>
+
+    </div>
+    
+    
+    
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+</div>
+</ng-template>
+
+
+
+ <!-- customer  model -->
+ <ng-template #customerAddModel let-modal>
+   <div class="modal-header">
+     <h4 class="modal-title" id="modal-basic-title">Customer (Create/Add) </h4>
+      <span class="badge bg-success"> {{model.code}}</span>
+     <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body" style="height: 500px;overflow: scroll;">
+      
+      <form #userForm="ngForm" (ngSubmit)="onSubmitAndAdd(userForm)" novalidate>
+
+
+          <div class="form-group " style="margin-bottom:1rem;">
+            <!-- PHONE -->
+            <label for="phone">Phone</label>
+            <div class="form-group input-group mb-3" style="margin-bottom:1rem;">
+              <input  id="phone"  name="phone"  type="tel" class="form-control" 
+                (keypress)="allowOnlyNumber($event)"
+                [(ngModel)]="model.phone"  #phoneModel="ngModel" placeholder="Enter Phone" maxlength="10" minlength="10" /> 
+
+              <div *ngIf="phoneModel.invalid && (phoneModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+                <div *ngIf="phoneModel.errors?.['required']"> Phone is required.</div>
+                <div *ngIf="phoneModel.errors?.['maxlength']"> Phone should have 10 numbers.</div>
+              </div>
+
+              <div class="input-group-append">
+                <span class="btn btn-info" (click)="searchCustomer()" style="width: 80px;" id="basic-addon2"> <i class="fa fa-search" aria-hidden="true"></i> </span>
+             </div>
+
+            </div>
+        </div>
+
+
+    <!-- NAME -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        class="form-control"
+        required
+        minlength="2"
+        [(ngModel)]="model.name"
+        #nameModel="ngModel"
+        placeholder="Enter full name"
+      />
+      <div *ngIf="nameModel.invalid && (nameModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+        <div *ngIf="nameModel.errors?.['required']">Name is required.</div>
+        <div *ngIf="nameModel.errors?.['minlength']">Name must be at least 2 characters.</div>
+      </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-6">
+                 <!-- CODE -->
+              <div class="form-group" style="margin-bottom:1rem;">
+                    <label for="code">Village</label>
+                    <select class="form-control" name="village"   #village="ngModel" [(ngModel)]="model.village" required>
+                        <option *ngFor="let item of villageArray" [value]="item.name">
+                          {{ item.name }}
+                        </option>
+                    </select>
+
+                      <div *ngIf="village.invalid && (village.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+                          <div *ngIf="village.errors?.['required']"> Village is required.</div>
+                      </div>
+              </div>
+        </div>
+        <div class="col-md-6">
+           <div class="form-group" style="margin-bottom:1rem;">
+            <label for="nic">NIC</label>
+            <input
+             (keypress)="validateNic($event)"
+              id="nic"
+              name="nic"
+              type="text"
+              class="form-control"
+              maxlength="12"
+              [(ngModel)]="model.nic"
+              #nicModel="ngModel"
+              placeholder="National ID (NIC)"
+            />
+    </div>
+        </div>
+    </div>
+
+
+    <!-- DESCRIPTION -->
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="4"
+        class="form-control"
+        [(ngModel)]="model.description"
+        #descModel="ngModel"
+        maxlength="500"
+        placeholder="Optional description (max 500 chars)"
+      ></textarea>
+      <div *ngIf="descModel.invalid && (descModel.touched || submitted)" style="color:#c00; font-size:0.9rem;">
+        <div *ngIf="descModel.errors?.['maxlength']">Description cannot exceed 500 characters.</div>
+      </div>
+      <div style="font-size:0.8rem; color:#666; margin-top:0.25rem;">
+        {{ model.description?.length || 0 }}/500
+      </div>
+    </div>
+
+    <div style="text-align: right;padding-right: 20px;">
+      <button type="button" class="btn btn-secondary" (click)="onReset(userForm)" style="margin-left:0.5rem;">Reset</button> &nbsp;
+      <button type="submit" class="btn btn-primary" *ngIf="isCustomerFound == false" [disabled]="userForm.invalid">Save  and Add </button>
+      <span (click)="AddCustomerToBill();modal.close('Save click')" style="width: 80px;"  class="btn btn-primary" *ngIf="isCustomerFound == true" > Add </span>
 
     </div>
     

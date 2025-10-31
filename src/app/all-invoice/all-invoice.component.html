@@ -37,8 +37,10 @@
         
         <span class="badge bg-primary indicator1"> Paid: {{paidInvoices}} </span>
         <span class="badge bg-secondary indicator1">Calcelled: {{cancelledInvoices}}</span>
-        <span class="badge bg-success indicator1">Paid Total {{paidInvoiceTotal | currency:'Rs: '}}</span>
         <span class="badge bg-danger indicator1">Cancelled Total {{cancelledInvoiceTotal | currency:'Rs:'}}</span>
+        <span class="badge bg-dark indicator1">Discount: {{discountAmount |currency:'Rs: '}}</span>
+        <span class="badge bg-warning indicator1">Sub-total {{paidInvoiceTotal | currency:'Rs: '}}</span>
+        <span class="badge bg-success indicator1">Net Total {{paidInvoiceTotal- discountAmount | currency:'Rs: '}}</span>
      
 
         <table class="table table-bordered" style="margin-top: 5px;">
@@ -62,13 +64,13 @@
             <td> {{item.discount | currency:'Rs: '}} </td>
             <td> 
                  <span *ngIf="item.status_ === 'PAID'" class="badge bg-success">  PAID </span>
-                 <span *ngIf="item.status_ === 'CANCELLED'" class="badge bg-secondary">  CANCELLED </span>
+                 <span (click)="showStatusReason(item)" *ngIf="item.status_ === 'CANCELLED'"  class="badge bg-secondary">  CANCELLED </span>
             </td>
             <td> {{item.customerName}} </td>
             <td> {{item.userName}} </td>
             <td>
-                <button class="btn btn-success"> More </button> &nbsp;
-                <button class="btn btn-danger"> Cancel </button>
+                <button class="btn btn-success" (click)="openMoreDetails(item, saleModel)"> More </button> &nbsp;
+                <button *ngIf="item.status_ != 'CANCELLED'" (click)="cancelConfirmation(item)" class="btn btn-danger"> Cancel </button>
             </td>
         </tr>
 
@@ -77,3 +79,36 @@
 
     </div>
 </div>
+
+
+<ng-template #saleModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Products of Invoice </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		
+        <table class="table table-bordered" style="margin-top: 5px;">
+        <thead class="table-success">
+            <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of invoiceDetailsArray">
+            <td> {{item.product_name}} </td>
+            <td> {{item.quantity}} </td>
+            <td> {{item.total | currency:'Rs: '}} </td>
+        </tr>
+    </tbody>
+    </table>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secongndary" (click)="modal.close('Save click')">Close </button>
+	</div>
+</ng-template>
+
+

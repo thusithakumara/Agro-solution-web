@@ -6,6 +6,11 @@ import Swal from 'sweetalert2'
 })
 export class AlertService {
 
+
+getSwal(){
+  return Swal;
+}
+
   ShowErrorMessage(msg:string){
       Swal.fire({
       title: "Warning",
@@ -76,5 +81,100 @@ getSomethingWentWrongMessage() {
     Swal.close();
   }
 
+
+
+  async GetConfirmAlertWithReason(title:string) {
+  try {
+ 
+    let inputValue = "";
+    const { value: ipAddress } = await Swal.fire({
+      title: title,
+      input: "text",
+      inputLabel: "",
+      inputValue,
+      showCancelButton: true,
+      inputValidator: (value) => {
+        if (!value) {
+          return "You need to write something!";
+        }
+        return null;
+      }
+    });
+
+    if (ipAddress) {
+      return ipAddress; 
+    } else {
+      return null; 
+    }
+  } catch (error) {
+    console.error("Error fetching IP:", error);
+    return null; 
+  }
+}
+
+
+
+
+ async ShowTypingConfirmAlert() {
+  try {
+ 
+    let inputValue = "";
+    let num1 = this.getRandomInt(0,6);
+    let num2 = this.getRandomInt(1,3);
+    let total = num1 + num2;
+    let title = num1 + " + " + num2 + " = ?";
+    const { value: ipAddress } = await Swal.fire({
+      title: title,
+      input: "number",
+      inputLabel: "Type Answer below",
+      inputValue,
+      showCancelButton: true,
+      inputValidator: (value) => {
+        if (!value) {
+          return "You need to write something!";
+        }
+        return null;
+      }
+    });
+
+    if (ipAddress) {
+      if(ipAddress == total){
+        return true;
+      }
+      return null; 
+    } else {
+      return null; 
+    }
+  } catch (error) {
+    console.error("Error fetching IP:", error);
+    return null; 
+  }
+}
+
+
+
+private getRandomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+
+
+async ShowAlertWithTextArea(data:string, labelText:string){
+  const { value: text } = await Swal.fire({
+    input: "textarea",
+    inputLabel: labelText,
+    inputValue: data,
+    inputPlaceholder: "Type your message here...",
+    inputAttributes: {
+      "aria-label": "Type your message here"
+  },
+  showCancelButton: true
+  });
+  if (text) {
+   return text;
+  } else{
+    return null;
+  }
+}
 
 }
