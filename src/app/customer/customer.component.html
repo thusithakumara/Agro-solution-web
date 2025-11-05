@@ -115,7 +115,7 @@
         <div *ngIf="descModel.errors?.['maxlength']">Description cannot exceed 500 characters.</div>
       </div>
       <div style="font-size:0.8rem; color:#666; margin-top:0.25rem;">
-        {{ model.description?.length || 0 }}/500
+        {{ model.description.length || 0 }}/500
       </div>
     </div>
 
@@ -242,9 +242,10 @@
         <div *ngIf="descModel.errors?.['maxlength']">Description cannot exceed 500 characters.</div>
       </div>
       <div style="font-size:0.8rem; color:#666; margin-top:0.25rem;">
-        {{ model.description?.length || 0 }}/500
+        {{ model.description.length || 0 }} /500
       </div>
     </div>
+
 
     <div style="text-align: right;padding-right: 20px;">
       <button type="button" class="btn btn-secondary" (click)="onReset(userForm)" style="margin-left:0.5rem;">Reset</button> &nbsp;
