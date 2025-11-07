@@ -1,0 +1,133 @@
+<app-navbar></app-navbar>
+<h1 style="font-size: 25px;padding-left: 15px;"> All Renting Tools </h1>
+
+    <div class="col-sm-12" style="padding: 15px;">
+        <div class="col-md-5" style="float: left;">
+            <div class="input-group mb-3">
+                <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search">
+                <div class="input-group-append">
+                    <button class="btn btn-info" (click)="searchTool()" style="border-radius: 0px;"> <i class="fa fa-search" aria-hidden="true"></i> Search</button>
+                    <button class="btn btn-danger" *ngIf="isSearch" (click)="GetAllTools(true)" style="border-radius: 0px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> Reset </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5" style="text-align: right;float: right;">
+            <button class="btn btn-success" (click)="onClickAddButton(createUpdateModel)"> <i class="fa fa-plus" aria-hidden="true"></i> Add </button>
+        </div>
+    </div>
+    
+    <div class="col-sm-12" style="padding-left: 15px;padding-right: 15px;">
+         <table class="table table-bordered">
+            <thead>
+                <tr>
+                       <th class="tableth">Name</th>
+                        <th class="tableth" style="width: 100px;">Code</th>
+                        <th class="tableth">Description</th>
+                        <th class="tableth" style="width: 150px;">Day Price</th>
+                        <th class="tableth" style="width: 100px;">Status</th>
+                        <th class="tableth" style="width: 150px;">Panalty</th>
+                        <th class="tableth text-center" style="width: 150px;">Action</th>
+                </tr>
+              
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of ToolsArray">
+                    <td> {{item.name}} </td>
+                    <td> {{item.code}} </td>
+                   <td *ngIf="!item.isExpand">
+                    {{ item.description | slice:0:60 }}
+                    <span (click)="explandOrCollaps( item,false)" style="color: green;cursor: pointer;" *ngIf="item.description && item.description.length > 60"  >  See More   </span>
+                  </td>
+                    <td *ngIf="item.isExpand == true"> {{item.description }} <span (click)="explandOrCollaps( item,true)" class="badge bg-secondary"> See less </span> </td>
+                    <td> {{item.day_price |currency:'Rs: '}} </td>
+                    <td>  
+                         <span class="badge bg-success" *ngIf="item.status == 'ACTIVE'">  {{item.status}} </span> 
+                         <span class="badge bg-secondary" *ngIf="item.status != 'ACTIVE'">  {{item.status}} </span> 
+                        
+                        </td>
+                    <td> {{item.panalty |currency:'Rs: ' }} </td>
+                    <td class="text-center">
+                      <button class="btn btn-success" (click)="onClickUpdateButton(createUpdateModel ,item)" style="margin-right: 5px;"> <i class="fa fa-pencil-square-o" aria-hidden="true"></i> </button>  
+                      <button class="btn btn-danger" style="margin-left: 5px;"> <i class="fa fa-trash" aria-hidden="true"></i> </button>  
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="col-sm-12">
+          <button class="btn btn-info" *ngIf="curruntPage > 1" (click)="loadPage(0)" >Back</button> &nbsp;
+          <button class="btn btn-info" *ngIf="curruntPage < allPages"  (click)="loadPage(1)">Next</button> &nbsp; Pages {{curruntPage}} of {{allPages}}   
+          <span class="badge text-bg-secondary"> All : {{toolsCount}} </span>
+
+        </div>
+    </div>
+
+   
+
+<ng-template #createUpdateModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" *ngIf="!isUpdate" id="modal-basic-title"> Add New Tool </h4>
+		<h4 class="modal-title" *ngIf="isUpdate" id="modal-basic-title"> Update Tool </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+         
+        <form #toolForm="ngForm" (ngSubmit)="onSubmit(toolForm)" novalidate>
+
+    <!-- Name (required) -->
+    <div class="form-group">
+      <label for="name">Name <span class="text-danger">*</span> </label>
+      <input  id="name"   name="name"  class="form-control"  type="text"  required  minlength="2"   [(ngModel)]="tool.name"  #nameModel="ngModel"  placeholder="Enter tool name" />
+      <div class="text-danger" *ngIf="(nameModel.invalid && (nameModel.touched || submitted))">
+        <small *ngIf="nameModel.errors?.['required']">Name is required.</small>
+        <small *ngIf="nameModel.errors?.['minlength']">Name must be at least 2 characters.</small>
+      </div>
+    </div>
+
+    <!-- Code (required) -->
+    <div class="form-group">
+      <label for="code">Code <span class="text-danger">*</span></label>
+      <input  id="code" name="code" class="form-control"  (blur)="onChangeCodeFocus()"  type="text" required [(ngModel)]="tool.code" #codeModel="ngModel"  placeholder="Enter code" />
+      <div class="text-danger" *ngIf="(codeModel.invalid && (codeModel.touched || submitted))">
+        <small *ngIf="codeModel.errors?.['required']"> Code is required. </small>
+      </div>
+    </div>
+
+    <!-- Description (optional) -->
+    <div class="form-group">
+      <label for="description">Description </label>
+      <textarea  id="description" name="description" class="form-control" rows="3"  maxlength="1000" [(ngModel)]="tool.description"  placeholder="Optional description"></textarea>
+    </div>
+
+    <!-- day_price (required numeric) -->
+    <div class="form-group">
+      <label for="day_price">Day Price <span class="text-danger">*</span> </label>
+      <input  id="day_price"  name="day_price" class="form-control" type="number" required min="0" [(ngModel)]="tool.day_price" #dayPriceModel="ngModel"  />
+      <div class="text-danger" *ngIf="(dayPriceModel.invalid && (dayPriceModel.touched || submitted))">
+        <small *ngIf="dayPriceModel.errors?.['required']">Day price is required.</small>
+        <small *ngIf="dayPriceModel.errors?.['min']">Day price cannot be negative.</small>
+      </div>
+    </div>
+
+    <!-- panalty (optional numeric) -->
+    <div class="form-group">
+      <label for="panalty">Panalty</label>
+      <input  id="panalty"  name="panalty"  class="form-control"  type="number"  min="0"  [(ngModel)]="tool.panalty"  #panaltyModel="ngModel"  placeholder="0.00" />
+      <div class="text-danger" *ngIf="(panaltyModel.invalid && (panaltyModel.touched || submitted))">
+        <small *ngIf="panaltyModel.errors?.['min']">Panalty cannot be negative.</small>
+      </div>
+    </div>
+
+    <!-- buttons -->
+    <div style="margin-top:1rem;">
+        <button class="btn btn-danger" type="button" (click)="resetForm()">Reset</button> &nbsp;
+      <button class="btn btn-success" type="submit" [disabled]="toolForm.submitted && toolForm.invalid">Submit</button>
+    </div>
+
+  </form>
+
+	</div>
+	<div class="modal-footer">
+		
+	</div>
+</ng-template>

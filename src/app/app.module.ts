@@ -21,6 +21,7 @@ import { InvoiceComponent } from './inventory/invoice/invoice.component';
 import { CustomerComponent } from './customer/customer.component';
 import { AllInvoiceComponent } from './all-invoice/all-invoice.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
+import { RentingToolComponent } from './renting-tool/renting-tool.component';
 
 
 @NgModule({
@@ -40,7 +41,8 @@ import { CustomerListComponent } from './customer-list/customer-list.component';
     InvoiceComponent,
     CustomerComponent,
     AllInvoiceComponent,
-    CustomerListComponent
+    CustomerListComponent,
+    RentingToolComponent
   ],
   imports: [
     BrowserModule,
