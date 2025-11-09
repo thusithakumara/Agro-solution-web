@@ -22,6 +22,10 @@ import { CustomerComponent } from './customer/customer.component';
 import { AllInvoiceComponent } from './all-invoice/all-invoice.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
 import { RentingToolComponent } from './renting-tool/renting-tool.component';
+import { ToolInventoryComponent } from './renting/tool-inventory/tool-inventory.component';
+import { AllToolsComponent } from './renting/all-tools/all-tools.component';
+import { RentedToolListComponent } from './renting/rented-tool-list/rented-tool-list.component';
+import { ToolCartComponent } from './renting/tool-cart/tool-cart.component';
 
 
 @NgModule({
@@ -42,7 +46,11 @@ import { RentingToolComponent } from './renting-tool/renting-tool.component';
     CustomerComponent,
     AllInvoiceComponent,
     CustomerListComponent,
-    RentingToolComponent
+    RentingToolComponent,
+    ToolInventoryComponent,
+    AllToolsComponent,
+    RentedToolListComponent,
+    ToolCartComponent
   ],
   imports: [
     BrowserModule,

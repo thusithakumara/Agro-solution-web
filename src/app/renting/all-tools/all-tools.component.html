@@ -1,0 +1,32 @@
+<div class="col-md-12">
+     <div class="input-group mb-3" style="margin-top: 3px;margin-bottom: 2px;">
+        <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search">
+        <div class="input-group-append">
+            <button class="btn btn-info" (click)="searchTool()" style="border-radius: 0px;"> <i class="fa fa-search" aria-hidden="true"></i> Search</button>
+            <button class="btn btn-danger" *ngIf="isSearch" (click)="GetAllTools(true)" style="border-radius: 0px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> Reset </button>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+                <th class="tableth">Name</th>
+                <th class="tableth" style="width: 100px;">Code</th>
+                <th class="tableth" style="width: 150px;">Day Price</th>
+                <th class="tableth text-center" style="width: 150px;">Action</th>
+        </tr>
+        
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of ToolsArray">
+            <td class="tble-td"> {{item.name}} </td>
+            <td  class="tble-td"> {{item.code}} </td>
+            <td  class="tble-td"> {{item.day_price | currency:'Rs: '}} </td>
+            
+            <td class="text-center tble-td">
+                <button *ngIf="item.status == 'ACTIVE'" (click)="addToCart(item)" class="btn btn-success"  style="margin-right: 5px;"> Select </button>  
+            </td>
+        </tr>
+    </tbody>
+</table>

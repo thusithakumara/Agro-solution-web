@@ -1,0 +1,98 @@
+<div class="col-sm-12">
+    <div class="col-sm-6" style="float: left;">
+
+        <div class="input-group mb-3" style="margin-top: 3px;margin-bottom: 2px;">
+            <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search">
+            <div class="input-group-append">
+                <button class="btn btn-info" (click)="searchTool()" style="border-radius: 0px;"> <i class="fa fa-search" aria-hidden="true"></i> Search</button>
+                <button class="btn btn-danger" *ngIf="isSearch" (click)="GetAllTools(true)" style="border-radius: 0px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> Reset </button>
+            </div>
+        </div>
+        
+    </div>
+    <div class="col-sm-6" style="float: left;padding-left: 10px;margin-top: 3px;">
+
+        <select style="width: 90px;height: 35px;">
+        <button class="btn btn-info"> Back </button>
+            <option value="all">All</option>
+            <option value="Rented">Rented</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+        &nbsp;
+
+        <button class="btn btn-info"> Back </button> &nbsp;
+        <button class="btn btn-info"> Next </button> &nbsp;
+
+        
+
+    </div>
+
+</div>
+<div class="col-sm-12">
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th class="tableth" style="width:110px;">Date</th>
+            <th class="tableth" style="width: 100px;">Status</th>
+            <th class="tableth" >Tool Name</th>
+            <th class="tableth" style="width: 100px;">Tool Code</th>
+            <th class="tableth" >Customer</th>
+            <th class="tableth" style="width: 100px;">Payment</th>
+            <th class="tableth" style="width: 110px;">Return On</th>
+            <th class="tableth" style="width: 110px;">Total</th>
+            <th class="tableth text-center" style="width: 150px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>2025-11-08</td>
+            <td><span class="badge bg-warning">Rented</span></td>
+            <td>Electric Drill</td>
+            <td>TL-001</td>
+            <td>John Doe</td>
+            <td><span class="badge bg-success">Paid</span></td>
+            <td>2025-11-12</td>
+            <td>$50.00</td>
+            <td class="text-center">
+                <button class="btn btn-sm btn-primary me-1">View</button>
+                <button class="btn btn-sm btn-success me-1">Return</button>
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>2025-11-05</td>
+            <td><span class="badge bg-success">Returned</span></td>
+            <td>Angle Grinder</td>
+            <td>TL-002</td>
+            <td>Jane Smith</td>
+            <td><span class="badge bg-secondary">Pending</span></td>
+            <td>2025-11-07</td>
+          
+            <td>$75.00</td>
+            <td class="text-center">
+                <button class="btn btn-sm btn-primary me-1">View</button>
+                <button class="btn btn-sm btn-secondary" disabled>Returned</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>2025-11-02</td>
+            <td><span class="badge bg-danger">Overdue</span></td>
+            <td>Circular Saw</td>
+            <td>TL-003</td>
+            <td>Robert Brown</td>
+            <td><span class="badge bg-warning text-dark">Partial</span></td>
+            <td>2025-11-05</td>
+          
+            <td>$120.00</td>
+            <td class="text-center">
+                <button class="btn btn-sm btn-primary me-1">View</button>
+                <button class="btn btn-sm btn-warning me-1">Remind</button>
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>

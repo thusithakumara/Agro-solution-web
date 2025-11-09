@@ -1,0 +1,14 @@
+.table-item{
+    margin: 0px !important;
+    padding: 0px !important;
+    height: 10px !important;
+    
+}
+
+   .centered {
+  display: flex;
+  justify-content: center; /* horizontal centering */
+  align-items: center;     /* vertical centering */
+  height: 250px;           /* required for vertical centering */
+  border: 1px solid #ccc;  /* optional, just for demo */
+}

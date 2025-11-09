@@ -1,0 +1,54 @@
+<div class="col-sm-12" style="height: 250px;overflow-y: auto;background-color: #F1F5F9;">
+    <table class="table table-bordered" *ngIf="CartArray.length > 0" style="margin-top: 2px;">
+        <thead>
+            <tr>
+            <th  class="tableth"> Tool </th>
+            <th  class="tableth"> Code </th>
+            <th  class="tableth"> Price </th>
+            <th  class="tableth"> Action </th>
+            </tr>
+        </thead>
+        <tbody>
+             <tr *ngFor="let item of CartArray;let i = index ">
+                <td> {{item.name}} </td>
+                <td> {{item.code}} </td>
+                <td> {{item.price | currency:'Rs: '}}  </td>
+                <td> 
+                    <button class="btn btn-danger"(click)="removeFromCart(i)" >Remove</button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <div *ngIf="CartArray.length == 0" class="centered">
+          <i  class="fa fa-shopping-cart"style="font-size: 100px; color: #ccc;" aria-hidden="true"></i>
+    </div>
+
+</div>
+
+<div class="col-sm-12" style="height: 100px;background-color:#D4D4D4;">
+    <div class="col-md-6" style="float: left;padding-top: 5px;padding-left: 3px;">
+    <table class=" table-bordered" style="margin-top: 2px;width: 100%;">
+       <tbody>
+            <tr >
+                <td style="width: 100px;">Items</td>
+                <td style="width: 160px;"> {{CartArray.length}} </td>
+            </tr>
+             <tr>
+                <td>Customer</td>
+                <td> thusitha </td>
+            </tr>
+             <tr>
+                <td>Total</td>
+                <td> 100 </td>
+            </tr>
+       </tbody>
+    </table> 
+    </div> 
+      <div class="col-md-6" style="float: left;padding-left: 20px;padding-top: 5px;">
+        <button class="btn btn-danger"  (click)="clearCart()" style="width: 100px;margin-top: 5px;height: 70px;"> Clear </button>
+        <button class="btn btn-info" style="width: 100px;height: 70px;margin-top: 5px;margin-left: 5px;">  Customer </button>
+         <button class="btn btn-success" style="width: 100px;height:70px;margin-top: 5px;margin-left: 5px;"> Next </button> 
+    
+      </div>
+</div>
