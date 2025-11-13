@@ -1,21 +1,21 @@
 export interface RentItem {
   id: number;
   status_: string;
-  rent_details_id: string;
+  rent_details_id: number;
   tool_id: number;
 }
 
 export interface RentDetails {
   rentDetailsId: number;
-  date: string; 
+  date_: string; 
   description: string;
   status: string;
-  returnOn: string;
+  returnOn: Date | null;
+  advance_amount:number | null;
   total: number;
   paymentStatus: string;
-  retingToolId: number;
   customerId: number;
   userId: number;
-  userOnReturn: number;
+  userOnReturn: number | null;
   toolItems: RentItem[];
 }

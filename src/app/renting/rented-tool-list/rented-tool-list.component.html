@@ -5,26 +5,33 @@
             <input type="text" [(ngModel)]="searchText" class="form-control" placeholder="Search">
             <div class="input-group-append">
                 <button class="btn btn-info" (click)="searchTool()" style="border-radius: 0px;"> <i class="fa fa-search" aria-hidden="true"></i> Search</button>
-                <button class="btn btn-danger" *ngIf="isSearch" (click)="GetAllTools(true)" style="border-radius: 0px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> Reset </button>
+                <button class="btn btn-danger" *ngIf="isSearch" (click)="onChangeStatusOrRecordLimit()" style="border-radius: 0px;"> <i class="fa fa-times-circle" aria-hidden="true"></i> Reset </button>
             </div>
         </div>
         
     </div>
-    <div class="col-sm-6" style="float: left;padding-left: 10px;margin-top: 3px;">
+    <div class="col-sm-6" *ngIf="!isSearch" style="float: left;padding-left: 10px;margin-top: 3px;">
 
-        <select style="width: 90px;height: 35px;">
-        <button class="btn btn-info"> Back </button>
-            <option value="all">All</option>
-            <option value="Rented">Rented</option>
-            <option value="Completed">Completed</option>
-            <option value="Cancelled">Cancelled</option>
+        <select [(ngModel)]="status" style="width: 90px;height: 35px;" (change)="onChangeStatusOrRecordLimit()">
+            <option value="ALL">All</option>
+            <option value="ACTIVE">Rented</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="CANCELLED">Cancelled</option>
+        </select>
+         &nbsp;
+           <select [(ngModel)]="limit" (change)="onChangeStatusOrRecordLimit()" style="width: 50px;height: 35px;">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
         </select>
         &nbsp;
 
-        <button class="btn btn-info"> Back </button> &nbsp;
-        <button class="btn btn-info"> Next </button> &nbsp;
+        <button class="btn btn-info" *ngIf="curruntPage > 1" (click)="gotoPage(false)"> Back </button> &nbsp;
+        <button class="btn btn-info"  *ngIf="curruntPage < allPages" (click)="gotoPage(true)"> Next </button> &nbsp;
 
-        
+        <span> Pages {{curruntPage}} of {{allPages}} </span>
 
     </div>
 
@@ -33,66 +40,131 @@
 <table class="table table-bordered">
     <thead>
         <tr>
-            <th class="tableth" style="width:110px;">Date</th>
-            <th class="tableth" style="width: 100px;">Status</th>
-            <th class="tableth" >Tool Name</th>
-            <th class="tableth" style="width: 100px;">Tool Code</th>
+            <th class="tableth" style="width:150px;">Date</th>
             <th class="tableth" >Customer</th>
+            <th class="tableth" style="width: 100px;">Status</th>
             <th class="tableth" style="width: 100px;">Payment</th>
-            <th class="tableth" style="width: 110px;">Return On</th>
+            <th class="tableth" style="width: 100px;">Advance</th>
             <th class="tableth" style="width: 110px;">Total</th>
-            <th class="tableth text-center" style="width: 150px;">Action</th>
+            <th class="tableth" style="width: 150px;">Return On</th>
+            <th class="tableth" style="width: 110px;">User</th>
+            <th class="tableth" style="width: 110px;">Recieved By</th>
+            <th class="tableth text-center" style="width: 160px;">Action</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>2025-11-08</td>
-            <td><span class="badge bg-warning">Rented</span></td>
-            <td>Electric Drill</td>
-            <td>TL-001</td>
-            <td>John Doe</td>
-            <td><span class="badge bg-success">Paid</span></td>
-            <td>2025-11-12</td>
-            <td>$50.00</td>
+
+        <tr *ngFor="let item of masterDataArray">
+            <td> {{item.date_ | date: 'yyyy-MM-dd HH:mm'}} </td>
+            <td>  <span style="cursor: pointer;" (click)="openCustomerDetailsModel( customerDetailsModel , item)"> {{item.customerName}} </span>  </td>
+            <td><span class="badge bg-warning"> {{item.status}} </span></td>
+            <td><span class="badge bg-success">{{item.paymentStatus}} </span></td>
+            <td> {{ item.advance_amount | currency:'Rs:' }} </td>
+            <td> {{ item.total | currency:'Rs:' }} </td>
+            <td> {{ item.returnOn | date: 'YYYY-MM-dd HH:mm' }} </td>
+            <td> {{ item.userName }} </td>
+            <td> {{ item.userNameOnReturn }} </td>
+
             <td class="text-center">
-                <button class="btn btn-sm btn-primary me-1">View</button>
-                <button class="btn btn-sm btn-success me-1">Return</button>
-                <button class="btn btn-sm btn-danger">Delete</button>
+                <button class="btn btn-sm btn-primary me-1" (click)="openViewMoreModel(moreDetailsModel, item)"> View </button>
+                <button class="btn btn-sm btn-success me-1" (click)="openVPaymentModel(paymentModel, item)" > Submit </button>
+               
             </td>
         </tr>
 
-        <tr>
-            <td>2025-11-05</td>
-            <td><span class="badge bg-success">Returned</span></td>
-            <td>Angle Grinder</td>
-            <td>TL-002</td>
-            <td>Jane Smith</td>
-            <td><span class="badge bg-secondary">Pending</span></td>
-            <td>2025-11-07</td>
-          
-            <td>$75.00</td>
-            <td class="text-center">
-                <button class="btn btn-sm btn-primary me-1">View</button>
-                <button class="btn btn-sm btn-secondary" disabled>Returned</button>
-            </td>
-        </tr>
-
-        <tr>
-            <td>2025-11-02</td>
-            <td><span class="badge bg-danger">Overdue</span></td>
-            <td>Circular Saw</td>
-            <td>TL-003</td>
-            <td>Robert Brown</td>
-            <td><span class="badge bg-warning text-dark">Partial</span></td>
-            <td>2025-11-05</td>
-          
-            <td>$120.00</td>
-            <td class="text-center">
-                <button class="btn btn-sm btn-primary me-1">View</button>
-                <button class="btn btn-sm btn-warning me-1">Remind</button>
-                <button class="btn btn-sm btn-danger">Delete</button>
-            </td>
-        </tr>
     </tbody>
 </table>
 </div>
+
+<ng-template #customerDetailsModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Customer Details </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		<table class="table table-bordered">
+            <thead>
+                <th class="tableth">Name</th>
+                <th class="tableth">Phone</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td> {{selectedItem.customerName}}</td>
+                    <td> {{selectedItem.customerPhone}}</td>
+                </tr>
+            </tbody>
+        </table>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>
+
+<ng-template #moreDetailsModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Rent Details </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		<table class="table table-bordered">
+            <thead>
+                <th class="tableth">#</th>
+                <th class="tableth">Tool</th>
+                <th class="tableth">Code</th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of toolListArray; let i = index">
+                  <td> {{i + 1}} </td>
+                  <td> {{item.tool_name}} </td>
+                  <td> {{item.tool_code}} </td>
+                </tr>
+                
+            </tbody>
+        </table>
+
+        <div>{{selectedItem.description}}</div>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('')">Close</button>
+	</div>
+</ng-template>
+
+<ng-template #paymentModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Payment </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+       <table class="table table-bordered">
+            <thead>
+                <th class="tableth">Duration</th>
+                <th class="tableth">Advance</th>
+                <th class="tableth">Total</th>
+                <th class="tableth">Due</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td> {{orderDetails.dateDescription}} </td>
+                    <td> {{orderDetails.advanceAmount}} </td>
+                    <td> {{orderDetails.total | currency:'Rs: '}} </td>
+                    <td> {{orderDetails.dueAmount | currency:'Rs: '}} </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <label> Total </label>
+        <input type="number" [value]="finalTotalAmount()"  (input)="finalTotalAmount.set($any($event.target).valueAsNumber)" class="form-control" />
+
+        <label> Cash </label>
+        <input type="number"  [value]="cashAmount()"  (input)="cashAmount.set($any($event.target).valueAsNumber)"  class="form-control" />
+
+        <label> Balance </label>
+        <input type="number" readonly [value]="balanceAmount()" class="form-control" />
+        <label>Description</label>
+        <textarea class="form-control" rows="3" maxlength="500" [(ngModel)]="selectedItem.description"></textarea>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-success" (click)="validateCashForm()">Update</button>
+	</div>
+</ng-template>

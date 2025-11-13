@@ -26,6 +26,7 @@ import { ToolInventoryComponent } from './renting/tool-inventory/tool-inventory.
 import { AllToolsComponent } from './renting/all-tools/all-tools.component';
 import { RentedToolListComponent } from './renting/rented-tool-list/rented-tool-list.component';
 import { ToolCartComponent } from './renting/tool-cart/tool-cart.component';
+import { SelectCustomerComponent } from './select-customer/select-customer.component';
 
 
 @NgModule({
@@ -50,7 +51,8 @@ import { ToolCartComponent } from './renting/tool-cart/tool-cart.component';
     ToolInventoryComponent,
     AllToolsComponent,
     RentedToolListComponent,
-    ToolCartComponent
+    ToolCartComponent,
+    SelectCustomerComponent
   ],
   imports: [
     BrowserModule,

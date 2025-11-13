@@ -1,0 +1,56 @@
+<!-- for cusstomer   model -->
+ <ng-template #customerModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Add customer </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body" style="max-height: 500px;overflow: scroll;">
+		
+        <div class="input-group mb-3">
+            <div class="input-group-prepend" style="border-radius: 0 !important;">
+                <select class="form-control" name="customerSearchType" [(ngModel)]="customerSearchType" style="background-color: #ccc;border-top-right-radius: 0 !important;">
+                    <option value="search">All</option>
+                    <option value="phone">phone</option>
+                    <option value="code">Code</option>
+                    <option value="name">Name</option>
+                    <option value="nic">NIC</option>
+                </select>
+            </div>
+            <input type="text" class="form-control" style="border-radius: 0 !important;" (keyup.enter)="searchCustomer()" [(ngModel)]="customerSearchValue" name="customerSearchValue" placeholder="Type here" >
+            <div class="input-group-append">
+                <button class="btn btn-info" (click)="searchCustomer()"> Search </button>
+            </div>
+        </div>
+       
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                       <th class="discount_th">Name</th>
+                        <th class="discount_th">Code</th>
+                        <th class="discount_th">Phone</th>
+                        <th class="discount_th">Village</th>
+                        <th class="discount_th">Action</th>
+                </tr>
+              
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of customerArray">
+                <td> {{item.name}} </td>
+                <td> {{item.code}} </td>
+                <td> {{item.phone}} </td>
+                <td> {{item.village}} </td>
+                <td> 
+                    <button (click)="onSelectCustomer(item);modal.close('selected')" class="btn btn-success"> Select </button> &nbsp;
+                    <!-- <button (click)="onSelectCustomerAndNext(item, cashModel);modal.close('selected')" class="btn btn-primary"> Select & Next</button> -->
+
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close</button>
+	</div>
+</ng-template>

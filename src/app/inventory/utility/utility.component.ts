@@ -198,7 +198,7 @@ export class UtilityComponent implements OnInit {
      this.alertService.showWaitMessage("Please wait...");
       this.apiService.getRecord("product/product/" + this.productCode + "/ACTIVE/").subscribe({
       next: (response) => {
-      console.log(response)
+ 
         if(response != null){
 
         if(response.stockCount > 1 ){

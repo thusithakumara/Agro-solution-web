@@ -36,19 +36,43 @@
             </tr>
              <tr>
                 <td>Customer</td>
-                <td> thusitha </td>
+                <td> {{CustomerData?.name}} </td>
             </tr>
              <tr>
                 <td>Total</td>
-                <td> 100 </td>
+                <td> {{totalPrice}} </td>
             </tr>
        </tbody>
     </table> 
     </div> 
       <div class="col-md-6" style="float: left;padding-left: 20px;padding-top: 5px;">
         <button class="btn btn-danger"  (click)="clearCart()" style="width: 100px;margin-top: 5px;height: 70px;"> Clear </button>
-        <button class="btn btn-info" style="width: 100px;height: 70px;margin-top: 5px;margin-left: 5px;">  Customer </button>
-         <button class="btn btn-success" style="width: 100px;height:70px;margin-top: 5px;margin-left: 5px;"> Next </button> 
+        <button class="btn btn-info"(click)="openSelectCustomer()"  style="width: 100px;height: 70px;margin-top: 5px;margin-left: 5px;">  Customer </button>
+         <button class="btn btn-success" (click)="openModel(submitModel)" style="width: 100px;height:70px;margin-top: 5px;margin-left: 5px;"> Next </button> 
     
       </div>
 </div>
+
+
+<ng-template #submitModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Order Details</h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+        
+        <label>Advance Amount</label>
+        <input [(ngModel)]="advanceAmount" type="number" class="form-control"/>
+        <label>Description</label>
+        <textarea [(ngModel)]="description" maxlength="500" class="form-control"></textarea>
+	</div>
+	<div class="modal-footer">
+		<button (click)="validateOrder()" type="button" class="btn btn-success" >Submit</button>
+	</div>
+</ng-template>
+
+
+
+
+
+<app-select-customer (dataEvent)="receiveCustomer($event)"></app-select-customer>
