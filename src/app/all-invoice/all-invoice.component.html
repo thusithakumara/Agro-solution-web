@@ -50,6 +50,7 @@
             <th scope="col">Date</th>
             <th scope="col">Total</th>
             <th scope="col">Discount</th>
+            <th scope="col">Net Total</th>
             <th scope="col">Status</th>
             <th scope="col">Customer</th>
             <th scope="col">User</th>
@@ -62,6 +63,7 @@
             <td> {{item.date_ | date:'yyy-MM-dd'}} </td>
             <td> {{item.total | currency:'Rs: '}} </td>
             <td> {{item.discount | currency:'Rs: '}} </td>
+            <td> {{item.discountedTotal | currency:'Rs: '}} </td>
             <td> 
                  <span *ngIf="item.status_ === 'PAID'" class="badge bg-success">  PAID </span>
                  <span (click)="showStatusReason(item)" *ngIf="item.status_ === 'CANCELLED'"  class="badge bg-secondary">  CANCELLED </span>

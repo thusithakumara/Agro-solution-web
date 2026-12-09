@@ -21,6 +21,7 @@ export interface InvoiceModel {
   user_user_id: number;
   customer_customer_id: number;
   discount_id: any;
+  status_rason:string;
 }
 
 export interface InvoiceRequestModel {

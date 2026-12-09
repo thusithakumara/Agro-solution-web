@@ -15,7 +15,7 @@ import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstra
 export class AllInvoiceComponent implements OnInit {
 
     startOn:any = "2025-10-15";
-    endOn:any = "2025-10-30";
+    endOn:any = "2025-12-30";
     filterType = "all";
     userid = 0;
     invoiceMasterArray:any = [];
@@ -118,6 +118,7 @@ export class AllInvoiceComponent implements OnInit {
      this.alertService.showWaitMessage("Please wait...");
     this.apiService.getRecord(endPoint).subscribe({
       next: (response) => {
+        console.log(response)
        this.invoiceMasterArray = response;
         this.alertService.closeWaitMessage();
         this.SetCashDetails();
@@ -166,7 +167,7 @@ export class AllInvoiceComponent implements OnInit {
     this.paidInvoiceTotal = 0;
     this.paidInvoices = 0;
    this.discountAmount = 0;
-
+    console.log(this.invoiceMasterArray)
     for (let i = 0; i < this.invoiceMasterArray.length; i++) {
       
       let item = this.invoiceMasterArray[i];
@@ -177,7 +178,7 @@ export class AllInvoiceComponent implements OnInit {
         }
          if(item.status_ === "CANCELLED" ){
           this.cancelledInvoices++;
-          this.cancelledInvoiceTotal = this.cancelledInvoiceTotal + item.total; 
+          this.cancelledInvoiceTotal = this.cancelledInvoiceTotal + item.discountedTotal; 
         }
       
     }

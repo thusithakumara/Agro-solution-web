@@ -12,6 +12,7 @@ import { AllInvoiceComponent } from './all-invoice/all-invoice.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
 import { RentingToolComponent } from './renting-tool/renting-tool.component';
 import { ToolInventoryComponent } from './renting/tool-inventory/tool-inventory.component';
+import { MonthlyReportComponent } from './monthly-report/monthly-report.component';
 
 const routes: Routes = [
   //{ path: '', redirectTo: 'login', pathMatch: 'full' }, // default route
@@ -27,6 +28,7 @@ const routes: Routes = [
   { path: 'stock', component: StockComponent },
   { path: 'tools', component: RentingToolComponent },
   { path: 'toolrent', component: ToolInventoryComponent },
+  { path: 'mreport', component: MonthlyReportComponent },
   { path: '**', redirectTo: '' } 
 ];
 

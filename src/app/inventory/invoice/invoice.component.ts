@@ -116,7 +116,8 @@ export class InvoiceComponent implements OnInit,OnDestroy{
         customer_profit: this.billingStore.getProfit(),
         user_user_id: userid,
         customer_customer_id: this.billingStore.getCustomerId(),
-        discount_id: this.billingStore.getDiscountId()
+        discount_id: this.billingStore.getDiscountId(),
+        status_rason: ''
       }
 
       
