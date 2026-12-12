@@ -72,7 +72,8 @@
             <td> {{item.userName}} </td>
             <td>
                 <button class="btn btn-success" (click)="openMoreDetails(item, saleModel)"> More </button> &nbsp;
-                <button *ngIf="item.status_ != 'CANCELLED'" (click)="cancelConfirmation(item)" class="btn btn-danger"> Cancel </button>
+                <button *ngIf="item.status_ != 'CANCELLED'" (click)="cancelConfirmation(item)" class="btn btn-danger"> Cancel </button> &nbsp;
+                <button *ngIf="item.status_ != 'CANCELLED'" (click)="openReturnModal(returnModel ,item.invoiceNumber)" class="btn btn-warning"> Return </button>
             </td>
         </tr>
 
@@ -114,3 +115,34 @@
 </ng-template>
 
 
+<ng-template #returnModel let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> Products of Invoice </h4>
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	</div>
+	<div class="modal-body">
+		
+        <table class="table table-bordered" style="margin-top: 5px;">
+        <thead class="table-success">
+            <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of returnItems" >
+            <td class="{{item.className}}"> <a href="javascript:void(0)" (click)="toggleSelection(item)">{{item.productName}}</a> </td>
+            <td class="{{item.className}}"> {{item.quantity}} </td>
+            <td class="{{item.className}}"> {{item.price | currency:'Rs: '}} </td>
+            <td class="{{item.className}}"> {{item.status}} </td>
+        </tr>
+    </tbody>
+    </table>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secongndary" (click)="modal.close('Save click')">Close </button>
+	</div>
+</ng-template>

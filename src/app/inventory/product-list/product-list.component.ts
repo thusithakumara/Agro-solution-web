@@ -1,4 +1,4 @@
-import { Component, computed, OnInit, signal, Signal, TemplateRef ,inject} from '@angular/core';
+import { Component, computed, OnInit, signal, Signal, TemplateRef ,inject, OnDestroy} from '@angular/core';
 import { AlertService } from '../../../service/alert.service';
 import { ApiService } from '../../../service/api.service';
 import { DataShareService } from '../../../service/data-share.service';
@@ -6,6 +6,8 @@ import { ProductStore } from '../../../Store/ProductStore';
 import { SavedProductStore } from '../../../Store/SavedProductStore';
 import { BillingStore } from '../../../Store/BillingStore ';
 import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ProductModel } from '../../../models/ProductModel';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-product-list',
@@ -13,7 +15,7 @@ import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstra
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss'
 })
-export class ProductListComponent implements OnInit {
+export class ProductListComponent implements OnInit, OnDestroy {
 
  from = signal<number>(0);
  limit = signal<number>(20);
@@ -24,9 +26,13 @@ export class ProductListComponent implements OnInit {
  viewMoreItem:any = {};
   private modalService = inject(NgbModal);
  localSearchText = "";
+ private dataSubscription!: Subscription;
   
   ngOnInit(): void {
    this.loadAllProduct();
+    this.dataSubscription = this.dataShareService.currentData.subscribe(result =>{
+     
+   });
   }
 
 
@@ -35,6 +41,9 @@ export class ProductListComponent implements OnInit {
      public billingStore : BillingStore,
      private alertService:AlertService ){
 
+  }
+  ngOnDestroy(): void {
+   this.dataSubscription?.unsubscribe();
   }
 
 
@@ -46,7 +55,7 @@ export class ProductListComponent implements OnInit {
        this.productMasterArray = response;
        this.productArrayDublicate = [...response];
        this.alertService.closeWaitMessage();
-      
+       console.log(response);
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
@@ -63,6 +72,7 @@ export class ProductListComponent implements OnInit {
        this.productMasterArray = response;
        this.alertService.closeWaitMessage();
         this.productArrayDublicate = [...response];
+       
       },
       error: (err) => {
         this.alertService.closeWaitMessage();
@@ -75,7 +85,7 @@ export class ProductListComponent implements OnInit {
 
 
 
-  addToCart(item:any){
+  addToCart(item:ProductModel){
     
     let founded = this.cartStore.getItem(item.id);
     if(founded == undefined ){
@@ -163,6 +173,13 @@ export class ProductListComponent implements OnInit {
  }
 
 
+
+
+    
+
+ 
+
+ 
 }
 
 

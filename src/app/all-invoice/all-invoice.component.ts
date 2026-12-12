@@ -5,6 +5,7 @@ import { ApiService } from '../../service/api.service';
 import { DataShareService } from '../../service/data-share.service';
 import { UtilityService } from '../../service/UtilityService';
 import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { catchError, EMPTY } from 'rxjs';
 
 @Component({
   selector: 'app-all-invoice',
@@ -28,6 +29,7 @@ export class AllInvoiceComponent implements OnInit {
    invoiceDetailsArray:any = []
  private modalService = inject(NgbModal);
   closeResult: any;
+  returnItems: any[] = [];
 
    constructor( private dataShareService:DataShareService,
     private router:Router,
@@ -219,6 +221,86 @@ export class AllInvoiceComponent implements OnInit {
   getDismissReason(reason: any) {
     throw new Error('Method not implemented.');
   }
+
+
+  openReturnModal(content:any, invoiceNumber:string){
+    this.returnItems = [];
+    this.searchOldInvoice(invoiceNumber);
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+  }
+
+
+
+searchOldInvoice(invoiceNo: string) {
+  
+  const url = `api/invoice/details/${encodeURIComponent(invoiceNo)}`;
+ this.alertService.showWaitMessage('Searching for invoice...');
+  this.apiService.getRecord(url)
+    .pipe(
+      catchError(error => {
+        debugger;
+        if(error.status === 404) {
+          this.alertService.ShowErrorMessage('Invoice not found.');
+        } else{
+            this.alertService.ShowErrorMessage('An error occurred while searching for the invoice.');
+        }
+        
+        console.error('Search API error:', error);
+       
+        return EMPTY;
+      })
+    )
+    .subscribe(result => {
+      this.processInvoiceReturn(result);
+     this.alertService.closeWaitMessage();
+    });
+
+}
+
+
+processInvoiceReturn(data: any) {
+
+  let Items = [];
+
+  for (let index = 0; index < data.salesItems.length; index++) {
+    
+    let item = data.salesItems[index];
+    let productCount = item.quantity;
+    productCount= productCount * 1;
+
+   
+
+    let returnItem = {
+      productId: item.product_id,
+      productName: item.product_name,
+      productCode: item.product_name,
+      saleId: item.sale_id,
+      price: item.productPrice,
+      quantity: item.quantity,
+      status: item.status_,
+      className: "bg-unselected",
+      isSelected: false
+    };
+
+      Items.push(returnItem);
+    
+  }
+  this.returnItems = Items;
+
+}
+
+
+
+toggleSelection(item: any) {
+  if(item.isSelected){
+    
+    item.isSelected = false;
+    item.className = "bg-unselected";
+  } else{
+    item.isSelected = true;
+    item.className = "bg-selected";
+  }
+}
 
 }
 
