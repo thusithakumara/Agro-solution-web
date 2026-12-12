@@ -27,9 +27,12 @@ export class AllInvoiceComponent implements OnInit {
    cancelledInvoiceTotal = 0;
    discountAmount = 0;
    invoiceDetailsArray:any = []
- private modalService = inject(NgbModal);
+  private modalService = inject(NgbModal);
   closeResult: any;
   returnItems: any[] = [];
+  returnInvoicedata: any = null;
+  totalRefundAmount: number = 0;
+  totalRefundItems: number = 0;
 
    constructor( private dataShareService:DataShareService,
     private router:Router,
@@ -63,21 +66,6 @@ export class AllInvoiceComponent implements OnInit {
     }
 
 
- 
-  
-      // let Swal:any =  this.alertService.getSwal();
-      // const { value: text } = await Swal.fire({
-      // input: "textarea",
-      // inputLabel: "Type calcelling reason",
-      // inputPlaceholder: "Type your message here...",
-      // inputAttributes: {
-      //   "aria-label": "Type your message here"
-      // },
-      //  showCancelButton: true
-      // });
-      // if (text) {
-       
-      // }
     }
 
 
@@ -226,7 +214,7 @@ export class AllInvoiceComponent implements OnInit {
   openReturnModal(content:any, invoiceNumber:string){
     this.returnItems = [];
     this.searchOldInvoice(invoiceNumber);
-    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then();
+    this.modalService.open(content, { size: 'lg'  }).result.then();
   }
 
 
@@ -251,6 +239,7 @@ searchOldInvoice(invoiceNo: string) {
       })
     )
     .subscribe(result => {
+      this.resetReturnData();
       this.processInvoiceReturn(result);
      this.alertService.closeWaitMessage();
     });
@@ -261,7 +250,7 @@ searchOldInvoice(invoiceNo: string) {
 processInvoiceReturn(data: any) {
 
   let Items = [];
-
+  this.returnInvoicedata = data.invoice;
   for (let index = 0; index < data.salesItems.length; index++) {
     
     let item = data.salesItems[index];
@@ -277,6 +266,7 @@ processInvoiceReturn(data: any) {
       saleId: item.sale_id,
       price: item.productPrice,
       quantity: item.quantity,
+      oldQuantity: item.quantity,
       status: item.status_,
       className: "bg-unselected",
       isSelected: false
@@ -286,21 +276,62 @@ processInvoiceReturn(data: any) {
     
   }
   this.returnItems = Items;
-
+ 
 }
 
 
 
-toggleSelection(item: any) {
-  if(item.isSelected){
-    
-    item.isSelected = false;
-    item.className = "bg-unselected";
-  } else{
-    item.isSelected = true;
-    item.className = "bg-selected";
+ChangeQuantity(item: any, changeType: number) {
+  if (changeType === 0) {
+    // Decrease quantity
+    if (item.quantity > 0) {
+      item.quantity--;
+    }
+  } else if (changeType === 1) {
+    // Increase quantity
+    if(item.quantity < item.oldQuantity) {
+    item.quantity++;
+    }
   }
+  this.setRefundAmount();
+  if(item.quantity !== item.oldQuantity) {
+     item.isSelected = true;
+    item.className = "bg-selected";
+  } else{
+     item.isSelected = false;
+    item.className = "bg-unselected";
+  }
+
+
+
+
 }
+
+
+setRefundAmount() {
+  let total = 0;
+  let totalOldQty = 0;
+  let totalNewQty = 0;
+
+  for (let i = 0; i < this.returnItems.length; i++) {
+    total += this.returnItems[i].price * this.returnItems[i].quantity;
+    totalOldQty += this.returnItems[i].oldQuantity;
+    totalNewQty += this.returnItems[i].quantity;
+  }
+  
+ let grossAmount = this.returnInvoicedata?.total;
+  this.totalRefundAmount =grossAmount - total;
+  this.totalRefundItems = totalOldQty - totalNewQty;
+}
+
+
+resetReturnData(){
+  this.returnItems = [];
+  this.returnInvoicedata = null;
+  this.totalRefundAmount = 0;
+  this.totalRefundItems = 0;
+}
+
 
 }
 
