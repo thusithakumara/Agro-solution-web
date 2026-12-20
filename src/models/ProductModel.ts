@@ -18,4 +18,5 @@ export interface ProductModel{
   qty:number;
   total:number;
   stockCount:number;
+  inventoryId:number;
 }

@@ -204,9 +204,14 @@ export class UtilityComponent implements OnInit {
         if(response.stockCount > 1 ){
         let item = response
          const copiedItem = { ...item };
+
+
           copiedItem["qty"] = 1;
           copiedItem["total"] = copiedItem.selling_price * 1;
           this.cartStore.addOne(copiedItem);
+
+         
+
           this.billingStore.setTotal(this.cartStore.GetItemTotalAmount());
            this.alertService.closeWaitMessage();
          

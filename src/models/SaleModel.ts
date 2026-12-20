@@ -7,6 +7,7 @@ export interface SaleModel {
   product_id: number;
   total :number;
   invoice_invoice_id: number;
+  inventoryId: number;
 }
 
 export interface InvoiceModel {

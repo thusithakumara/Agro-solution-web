@@ -17,7 +17,7 @@ export class LoginComponent {
 
 constructor(private apiService: ApiService , private alertService:AlertService , private fb: FormBuilder , private router: Router){
    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['tkumara@gmail.com', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
       remember: [false]
     });

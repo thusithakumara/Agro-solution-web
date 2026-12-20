@@ -13,16 +13,17 @@
 <div class="row" style="padding: 20px;">
 <div class="col-sm-12" >
 <table class="table table-striped table-bordered">
-  <thead class="table-primary">
+  <thead >
     <tr>
-      <th scope="col">#</th>
-      <th scope="col">Name</th>
-      <th scope="col">Invoice</th>
-      <th scope="col">Date</th>
-      <th scope="col">Total</th>
-      <th scope="col">Supplier</th>
-      <th scope="col">Description</th>
-      <th> Action </th>
+      <th scope="col" class="tableth">#</th>
+      <th scope="col" class="tableth">Name</th>
+      <th scope="col" class="tableth">Invoice</th>
+      <th scope="col" class="tableth">Date</th>
+      <th scope="col" class="tableth">Status</th>
+      <th scope="col" class="tableth">Total</th>
+      <th scope="col" class="tableth">Supplier</th>
+      <th scope="col" class="tableth">Description</th>
+      <th scope="col" class="tableth">Action</th>
     </tr>
   </thead>
   <tbody>
@@ -32,11 +33,44 @@
       <td>{{item.name}} </td>
       <td>{{item.invoice}}</td>
       <td>{{item.date | date:"yyyy / mm / dd"}}</td>
+      <td>
+  <ng-container [ngSwitch]="item.status">
+
+    <span *ngSwitchCase="'ACTIVE'" class="badge bg-success">
+      Active
+    </span>
+
+    <span *ngSwitchCase="'INACTIVE'" class="badge bg-secondary">
+      Inactive
+    </span>
+
+    <span *ngSwitchCase="'PAID'" class="badge bg-success">
+      Paid
+    </span>
+
+    <span *ngSwitchCase="'UNPAID'" class="badge bg-danger">
+      Unpaid
+    </span>
+
+    <span *ngSwitchCase="'PENDING'" class="badge bg-warning text-dark">
+      Pending
+    </span>
+
+    <span *ngSwitchDefault class="badge bg-light text-dark">
+      {{ item.status }}
+    </span>
+
+  </ng-container>
+</td>
       <td>{{item.total | currency:'Rs: '}}</td>
       <td>{{item.supplierSupplierName}}</td>
       <td>{{item.description}}</td>
       <td> 
         <button style="border-radius: 0;" (click)="openUpdateForm(content , item)" class="btn btn-success"> Update </button>
+        <button style="border-radius: 0;margin-left: 10px;" (click)="OpenViewProductModel(viewModal , item)" class="btn btn-info"> View </button>
+       
+       
+        <button style="border-radius: 0;margin-left: 10px;" (click)="ActivateStock( item)" class="btn btn-warning"> Activate </button>
       </td>
     </tr>
     
@@ -91,13 +125,13 @@
                                                 
                         <div class="col-md-12">
                         <label class="form-label"> Total </label>
-                        <input type="text" name="address" [(ngModel)]="DtoModel.Total" class="form-control" >
+                        <input type="text" name="total" [(ngModel)]="DtoModel.Total" class="form-control" >
                         </div>
 
 
                          <div class="col-md-12">
                         <label class="form-label"> Status </label>
-                        <select name="address" [(ngModel)]="DtoModel.Status" class="form-control" >
+                        <select name="status" [(ngModel)]="DtoModel.Status" class="form-control" >
                             <option value="ACTIVE">  Active </option>
                             <option value="INACTIVE">  Inactive </option>
                             <option value="PAID">  Paid </option>
@@ -119,4 +153,54 @@
 		<button type="submit" class="btn btn-outline-success" >Save</button>
 	</div>
 </form>
+</ng-template>
+
+
+<ng-template #viewModal let-modal>
+    
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title"> All Products of Stock / {{ selectedStockName }} </h4>
+		
+		<button type="button" class="btn-close" aria-label="Close" (click)="modal.close()"></button>
+	</div>
+   
+	<div class="modal-body">
+		
+    <table class="table table-striped table-bordered">
+  <thead class="tableth">
+    <tr>
+      <th scope="col" class="tableth">#</th>
+      <th scope="col" class="tableth">Product Name</th>
+      <th scope="col" class="tableth">Quantity</th>
+      <th scope="col" class="tableth">ProductCode</th>
+      <th scope="col" class="tableth">Status</th>
+      <th scope="col" class="tableth">StockPrice</th>
+      <th scope="col" class="tableth">SellingPrice</th>
+      <th scope="col" class="tableth">OrgCode</th>
+      <th scope="col" class="tableth">Mfd On</th>
+      <th scope="col" class="tableth">Exp On</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let item of allProductsArray; let i = index">
+      <th scope="row">{{i + 1}}</th>
+      <td>{{item.name}} </td>
+      <td>{{item.stockCount}}</td>
+      <td>{{item.productCode}}</td>
+      <td>{{item.status}}</td>
+      <td>{{item.stockPrice | currency:'Rs. '}}</td>
+      <td>{{item.sellingPrice | currency:'Rs. '}}</td>
+      <td>{{item.orgCode}}</td>
+      <td>{{item.mfdDate | date:"yyyy-MM-dd"}}</td>
+      <td>{{item.expDate | date:"yyyy-MM-dd"}}</td>
+    </tr>
+    </tbody>
+    </table>
+
+
+	</div>
+
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Close</button>
+	</div>
 </ng-template>

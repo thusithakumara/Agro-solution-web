@@ -6,6 +6,7 @@ import { DataShareService } from '../../service/data-share.service';
 import { UtilityService } from '../../service/UtilityService';
 import { ModalDismissReasons, NgbDatepickerModule, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { catchError, EMPTY } from 'rxjs';
+import { ReturnInvoiceRequest, ReturnProduct } from '../../models/ReturnProductModel';
 
 @Component({
   selector: 'app-all-invoice',
@@ -15,8 +16,8 @@ import { catchError, EMPTY } from 'rxjs';
 })
 export class AllInvoiceComponent implements OnInit {
 
-    startOn:any = "2025-10-15";
-    endOn:any = "2025-12-30";
+    startOn:any = "2026-12-01";
+    endOn:any = "2026-12-30";
     filterType = "all";
     userid = 0;
     invoiceMasterArray:any = [];
@@ -302,9 +303,6 @@ ChangeQuantity(item: any, changeType: number) {
     item.className = "bg-unselected";
   }
 
-
-
-
 }
 
 
@@ -332,6 +330,66 @@ resetReturnData(){
   this.totalRefundItems = 0;
 }
 
+
+
+
+  async confirmReturn() {
+
+    let selectedItems = this.returnItems.filter(item => item.isSelected).length;
+    if(selectedItems === 0) {
+      this.alertService.ShowInfoMessage("Please select Items","No items selected for return");
+      return;
+    }
+
+  var result =await this.alertService.ShowTypingConfirmAlert();
+  if(result){
+    this.SubmitReturnItems();
+  }
+  
+}
+
+
+SubmitReturnItems() {
+
+const request: ReturnInvoiceRequest = {
+  invoiceId: this.returnInvoicedata?.invoiceId,
+  returnProducts: []
+}
+
+
+
+  for (let i = 0; i < this.returnItems.length; i++) {
+
+      if(this.returnItems[i].isSelected) {
+        let quty = this.returnItems[i].oldQuantity - this.returnItems[i].quantity;
+        let returnProduct: ReturnProduct = {
+          productId: this.returnItems[i].productId,
+          quantity: quty
+        };
+        request.returnProducts.push(returnProduct);
+      }
+  }
+
+
+
+    let endPoint = "api/sales/returnProducts";
+     this.alertService.showWaitMessage("Please wait...");
+    
+    this.apiService.CreatePostRequest(endPoint, request).subscribe({
+      next: (response) => {
+        this.alertService.closeWaitMessage();
+        this.alertService.ShowSuccessMessage("Return processed successfully");
+        this.resetReturnData();
+      },
+      error: (err) => {
+         this.alertService.ShowErrorMessage("Please try again");
+        console.error('Error searchInvoice:', err);
+      }
+    });
+
+
+  
+}
 
 }
 

@@ -117,7 +117,7 @@
 
 <ng-template #returnModel let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title"> Products of Invoice </h4>
+		<h4 class="modal-title" id="modal-basic-title" > Products of Invoice </h4>
 		<button type="button" class="btn-close" aria-label="Close" (click)="modal.close('Cross click')"></button>
 	</div>
 	<div class="modal-body">
@@ -202,19 +202,22 @@
             <tr>
             <th scope="col">Product</th>
             <th scope="col">Quantity</th>
+            <th scope="col">Price</th>
             <th scope="col">Total</th>
             <th scope="col">Status</th>
             </tr>
         </thead>
         <tbody>
         <tr *ngFor="let item of returnItems" >
+
             <td class="{{item.className}}"> <a href="javascript:void(0)" >{{item.productName}}</a> </td>
             <td class="{{item.className}}"> 
                 <button  class="btn btn-warning" (click)="ChangeQuantity(item,0)"> - </button>
                 {{item.quantity}} 
                 <button  class="btn btn-success" (click)="ChangeQuantity(item,1)"> + </button>
             </td>
-            <td class="{{item.className}}"> {{item.price | currency:'Rs: '}} </td>
+            <td class="{{item.className}}"> {{item.price | currency:'Rs: '}}  </td>
+            <td class="{{item.className}}"> {{item.price * item.quantity | currency:'Rs: '}}  </td>
             <td class="{{item.className}}"> {{item.status}} </td>
         </tr>
     </tbody>
@@ -222,6 +225,7 @@
 
 	</div>
 	<div class="modal-footer">
-		<button type="button" class="btn btn-outline-secongndary" (click)="modal.close('Save click')">Close </button>
+		<button type="button" class="btn btn-outline-secondary" (click)="modal.close('Save click')">Close </button>
+		<button type="button" class="btn btn-success" (click)="confirmReturn()">Submit </button>
 	</div>
 </ng-template>

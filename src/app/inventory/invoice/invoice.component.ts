@@ -139,7 +139,8 @@ export class InvoiceComponent implements OnInit,OnDestroy{
           user_user_id: userid,
           product_id: item.id,
           invoice_invoice_id: 0,
-          total: item.total
+          total: item.total,
+          inventoryId: item.inventoryId
         }
 
         DataForSave.sales.push(SaleitemModel);
