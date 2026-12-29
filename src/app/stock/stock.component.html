@@ -32,7 +32,7 @@
       <th scope="row">{{item.purchesId}}</th>
       <td>{{item.name}} </td>
       <td>{{item.invoice}}</td>
-      <td>{{item.date | date:"yyyy / mm / dd"}}</td>
+      <td>{{item.date | date:"yyyy-mm-dd"}}</td>
       <td>
   <ng-container [ngSwitch]="item.status">
 
@@ -70,7 +70,9 @@
         <button style="border-radius: 0;margin-left: 10px;" (click)="OpenViewProductModel(viewModal , item)" class="btn btn-info"> View </button>
        
        
-        <button style="border-radius: 0;margin-left: 10px;" (click)="ActivateStock( item)" class="btn btn-warning"> Activate </button>
+        <button *ngIf="item.status == 'PENDING'" style="border-radius: 0;margin-left: 10px;" (click)="ActivateStock(item)" class="btn btn-success"> Activate </button>
+        <button *ngIf="item.status == 'ACTIVE'" style="border-radius: 0;margin-left: 10px;" (click)="DeActivateStock(item)" class="btn btn-danger"> Deactivate </button>
+        <button *ngIf="item.status == 'INACTIVE'" style="border-radius: 0;margin-left: 10px;" (click)="ReActivateStock(item)" class="btn btn-warning"> Reactivate </button>
       </td>
     </tr>
     
@@ -179,6 +181,7 @@
       <th scope="col" class="tableth">OrgCode</th>
       <th scope="col" class="tableth">Mfd On</th>
       <th scope="col" class="tableth">Exp On</th>
+      <th scope="col" class="tableth">Action</th>
     </tr>
     </thead>
     <tbody>
@@ -187,12 +190,27 @@
       <td>{{item.name}} </td>
       <td>{{item.stockCount}}</td>
       <td>{{item.productCode}}</td>
-      <td>{{item.status}}</td>
+      <td>
+        <span class="badge bg-warning text-dark" *ngIf="item.status === 'PENDING'">
+          Pending
+        </span>
+
+        <span class="badge bg-success" *ngIf="item.status === 'ACTIVE'">
+          Active
+        </span>
+
+        <span class="badge bg-secondary" *ngIf="item.status === 'INACTIVE'">
+          Inactive
+        </span>
+      </td>
       <td>{{item.stockPrice | currency:'Rs. '}}</td>
       <td>{{item.sellingPrice | currency:'Rs. '}}</td>
       <td>{{item.orgCode}}</td>
       <td>{{item.mfdDate | date:"yyyy-MM-dd"}}</td>
       <td>{{item.expDate | date:"yyyy-MM-dd"}}</td>
+      <td>
+        <button class="btn btn-danger"> <i class="fa fa-trash" aria-hidden="true"></i> Delete</button>
+      </td>
     </tr>
     </tbody>
     </table>

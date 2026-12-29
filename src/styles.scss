@@ -7,3 +7,16 @@
     color: #fff !important;
     background-color: green !important;
 }
+
+.dropdown-menu {
+  min-width: 180px;
+}
+
+.dropdown-item:hover {
+  background-color: #198754;
+  color: white;
+}
+
+.nav-link {
+  cursor: pointer;
+}

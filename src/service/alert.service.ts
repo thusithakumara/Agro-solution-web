@@ -82,6 +82,21 @@ getSomethingWentWrongMessage() {
   }
 
 
+async getConfirmAlert(title: string, message: string): Promise<boolean> {
+  const result = await Swal.fire({
+    title: title,
+    text: message,
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes",
+    cancelButtonText: "Cancel"
+  });
+
+  return result.isConfirmed;
+}
+
 
   async GetConfirmAlertWithReason(title:string) {
   try {

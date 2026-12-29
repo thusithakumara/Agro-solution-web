@@ -27,7 +27,6 @@ import { AllToolsComponent } from './renting/all-tools/all-tools.component';
 import { RentedToolListComponent } from './renting/rented-tool-list/rented-tool-list.component';
 import { ToolCartComponent } from './renting/tool-cart/tool-cart.component';
 import { SelectCustomerComponent } from './select-customer/select-customer.component';
-import { MonthlyReportComponent } from './monthly-report/monthly-report.component';
 import { MoreActionsComponent } from './more-actions/more-actions.component';
 
 
@@ -56,7 +55,6 @@ import { MoreActionsComponent } from './more-actions/more-actions.component';
     RentedToolListComponent,
     ToolCartComponent,
     SelectCustomerComponent,
-    MonthlyReportComponent,
     MoreActionsComponent
   ],
   imports: [

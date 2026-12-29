@@ -222,6 +222,12 @@ OpenViewProductModel(model:any , item:any){
 
   async ActivateStock(item:any){
 
+     let isConfirm =await this.alertService.getConfirmAlert("Activate" , "Do you want to activate");
+    
+    if(isConfirm === false){
+      return;
+    }
+
     let result = await this.alertService.ShowTypingConfirmAlert();
     if(result){
 
@@ -240,6 +246,66 @@ OpenViewProductModel(model:any , item:any){
           }
         });
       }
-}
+  }
+
+
+   async DeActivateStock(item:any){
+
+     let isConfirm =await this.alertService.getConfirmAlert("Deactivate" , "Do you want to deactivate");
+    
+    if(isConfirm === false){
+      return;
+    }
+
+
+    let result = await this.alertService.ShowTypingConfirmAlert();
+    if(result){
+
+    let url = "stock/deactivate/" + item.purchesId;
+      this.alertService.showWaitMessage("Loading...");
+          this.apiService.getRecord(url).subscribe({
+          next: (response) => {
+          
+          this.alertService.closeWaitMessage();
+          this.alertService.ShowSuccessMessage("Stock DeActivated Successfully!");
+          },
+          error: (err) => {
+            this.alertService.closeWaitMessage();
+            this.alertService.ShowErrorMessage(err.error);
+            console.error('Error loading supplier:', err);
+          }
+        });
+      }
+  }
+
+
+   async ReActivateStock(item:any){
+
+    let isConfirm =await this.alertService.getConfirmAlert("Re-Activate" , "Do you want to activate again");
+    
+    if(isConfirm === false){
+      return;
+    }
+
+    let result = await this.alertService.ShowTypingConfirmAlert();
+    if(result){
+
+    let url = "stock/reactivate/" + item.purchesId;
+      this.alertService.showWaitMessage("Loading...");
+          this.apiService.getRecord(url).subscribe({
+          next: (response) => {
+          
+          this.alertService.closeWaitMessage();
+          this.alertService.ShowSuccessMessage("Stock ReActivated Successfully!");
+          },
+          error: (err) => {
+            this.alertService.closeWaitMessage();
+            this.alertService.ShowErrorMessage(err.error);
+            console.error('Error loading supplier:', err);
+          }
+        });
+      }
+  }
+
 
 }
