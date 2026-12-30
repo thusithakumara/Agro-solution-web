@@ -166,7 +166,7 @@
                 <td> 
                     <button (click)="onSelectCustomer(item);modal.close('selected')" class="btn btn-success"> Select </button> &nbsp;
                     <button (click)="onSelectCustomerAndNext(item, cashModel);modal.close('selected')" class="btn btn-primary"> Select & Next</button>
-
+                   &nbsp; <customer-invoice-lits customerId="{{item.customer_id}}"></customer-invoice-lits>
                 </td>
 
             </tr>

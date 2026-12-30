@@ -131,6 +131,7 @@ export class CustomerListComponent implements OnInit {
        
       if(response !== null){
         this.customerMasterArray = response;
+      
       } 
        
       },
