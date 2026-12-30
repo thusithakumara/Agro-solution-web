@@ -1,21 +1,58 @@
-<app-navbar></app-navbar>
 
-<div class="container mt-4">
+<app-navbar></app-navbar>
+<div class="container-fluid">
   <h3>Create Category</h3>
-  <form #categoryForm="ngForm" (ngSubmit)="onSubmit(categoryForm)">
+
+ <div class="col-sm-12" style="text-align: right;margin-bottom:15px;">
+    <button (click)="openCreateCategoryModel(categoryModel)" class="btn btn-success">Add Category</button>
+ </div>
+
+  <div class="col-sm-12">
+    
+
+    
+     <table class="table table-ordered">
+            <thead>
+                <tr>
+                  <th class="tableth" > Id </th>
+                    <th class="tableth">Name</th>
+                    <th class="tableth" > Status </th>
+                    <th class="tableth" > Action  </th>
+                </tr>
+            </thead>
+            <tbody>
+              @for (item of categoryResult; track $index) {
+                  <tr>
+                    <td>{{$index + 1 }}</td>
+                    <td> {{item.name}} </td>
+                    <td>
+                      <span *ngIf="item.status_ =='INACTIVE'" class="badge bg-secondary">Inactive</span>
+                      <span *ngIf="item.status_ =='ACTIVE'" class="badge bg-success">Active</span>
+                      </td>
+                    <td> 
+                        <button class="btn btn-info"  (click)="openUpdateCategoryModel(categoryModel, item )"> Update </button>   
+                   </td>
+                 </tr>
+              }
+                
+            </tbody>
+          </table>
+
+  </div>
+
+
+
+ <ng-template #categoryModel let-modal>
+   <form #categoryForm="ngForm" (ngSubmit)="onSubmit(categoryForm)">
+   <div class="modal-header">
+     <h4 class="modal-title" id="modal-basic-title"> Create Category </h4>
+     <button type="button" class="btn-close" aria-label="Close" (click)="modal.close()"></button>
+    </div>
+    <div class="modal-body">
 
     <div class="mb-3">
       <label for="name" class="form-label">Category Name</label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        [(ngModel)]="categoryname"
-        required
-        #name="ngModel"
-        class="form-control"
-        [ngClass]="{'is-invalid': name.invalid && name.touched}"
-      />
+      <input type="text" id="name" name="name" [(ngModel)]="categoryname"required #name="ngModel" class="form-control"  [ngClass]="{'is-invalid': name.invalid && name.touched}"/>
       <div *ngIf="name.invalid && name.touched" class="invalid-feedback">
         Category Name is required
       </div>
@@ -27,17 +64,31 @@
         id="status"
         name="status"
         [(ngModel)]="categorystatus"
-        class="form-select"
-      >
-        <option value="Active">Active</option>
-        <option value="Inactive">Inactive</option>
+        class="form-select" >
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+        <option *ngIf="isCreateForm == false" value="DELETED">DELETED</option>
       </select>
     </div>
-
-    <button type="submit" class="btn btn-primary" [disabled]="categoryForm.invalid">
-      Create Category
+    
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.close()">Close</button>
+     <button type="submit" class="btn btn-success" [disabled]="categoryForm.invalid" style="margin-left:10px;">
+      Submit
     </button>
 
-  </form>
+  </div>
+</form>
+</ng-template>
+
+
+
+
+
+
+
+
+
 </div>
 

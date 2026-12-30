@@ -9,8 +9,13 @@
        <a class="nav-link " [routerLink]="['/category']">Category</a>
       </li>
      <li class="nav-item">
-        <a class="nav-link " [routerLink]="['/product']">Product</a>
+        <a class="nav-link " [routerLink]="['/product']">Add Product</a>
       </li>
+
+       <li class="nav-item">
+        <a class="nav-link " [routerLink]="['/allproduct']"> All Product </a>
+      </li>
+
       <li class="nav-item">
          <a class="nav-link " [routerLink]="['/stock']">Stock</a>
       </li>
@@ -67,9 +72,16 @@
           </li>
           <li>
             <a class="dropdown-item" [routerLink]="['/product']">
-              Product
+             Add Product
             </a>
           </li>
+
+           <li>
+            <a class="dropdown-item" [routerLink]="['/allproduct']">
+             All Product
+            </a>
+          </li>
+
           <li>
             <a class="dropdown-item" [routerLink]="['/stock']">
               Stock
